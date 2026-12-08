@@ -53,7 +53,7 @@ export function SiteFooter() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Coming soon</p>
             <p className="mt-3 text-sm text-on-surface-variant">
-              Messaging, scheduling, community, SOS, and evidence vault arrive in Sprints 2–3.
+              Community, SOS, and the evidence vault arrive in Sprint 3. Messaging and calls are open after you sign in.
             </p>
           </div>
         </div>

@@ -23,14 +23,16 @@ export function OtpVerificationView() {
 
   const [email, setEmail] = useState(state.email ?? '')
   const [phone, setPhone] = useState(state.phone ?? '')
-  const [otp, setOtp] = useState('')
-  const [otpSent, setOtpSent] = useState(Boolean(state.otpSent))
+  const devCode = (import.meta.env.VITE_OTP_DEV_CODE as string | undefined)?.trim() ?? ''
+  const [otp, setOtp] = useState(devCode)
+  const [otpSent, setOtpSent] = useState(Boolean(state.otpSent) || devCode.length > 0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
 
-  const deliveryHint =
-    import.meta.env.DEV && email.trim()
+  const deliveryHint = devCode
+    ? `Local dev code: ${devCode}. It works for every account.`
+    : import.meta.env.DEV && email.trim()
       ? 'Local dev: open Mailpit at http://localhost:8025 — codes are not delivered to your real inbox.'
       : import.meta.env.DEV && phone.trim() && !email.trim()
         ? 'Local dev: SMS is only logged in the backend terminal (no real text message).'

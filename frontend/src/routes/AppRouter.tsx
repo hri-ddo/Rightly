@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { SafetyLayout } from '../layouts/SafetyLayout'
 import { CreateAccountView } from '../views/CreateAccountView'
+import { CallView } from '../views/CallView'
+import { ChatView } from '../views/ChatView'
 import { DashboardView } from '../views/DashboardView'
 import { DirectoryView } from '../views/DirectoryView'
 import { EmergencyView } from '../views/EmergencyView'
@@ -31,11 +33,9 @@ export function AppRouter() {
           <Route path="community" element={<PlaceholderView title="Community" sprint="Sprint 3" />} />
           <Route path="sos" element={<PlaceholderView title="SOS alerts" sprint="Sprint 3" />} />
           <Route path="vault" element={<PlaceholderView title="Evidence vault" sprint="Sprint 3" />} />
-          <Route
-            path="threads/:id"
-            element={<PlaceholderView title="Secure messaging" sprint="Sprint 2" />}
-          />
-          <Route path="call/:meetingId" element={<PlaceholderView title="Video call room" sprint="Sprint 2" />} />
+          <Route path="threads" element={<ChatView />} />
+          <Route path="threads/:id" element={<ChatView />} />
+          <Route path="call/:meetingId" element={<CallView />} />
         </Route>
       </Routes>
     </BrowserRouter>

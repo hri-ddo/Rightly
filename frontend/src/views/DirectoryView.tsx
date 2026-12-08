@@ -1,10 +1,13 @@
-import { useCallback, useMemo, type FormEvent, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useCallback, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { directoryService } from '../services/directoryService'
 import { dashboardService } from '../services/dashboardService'
-import type { Role } from '../types/api'
+import { messagingService } from '../services/messagingService'
+import { useAuth } from '../context/AuthContext'
+import type { ProfessionalProfileResponse, Role } from '../types/api'
+import { formatApiError } from '../utils/formatError'
 import { ProfessionalCard } from '../components/ProfessionalCard'
-import { Button } from '../components/ui/Button'
+import { Button, ButtonLink } from '../components/ui/Button'
 import { Input, Label, Select } from '../components/ui/Input'
 import { EmptyState, ErrorState, LoadingBlock } from '../components/ui/PageStates'
 import { useAsyncResource } from '../hooks/useAsyncResource'
@@ -169,7 +172,7 @@ export function DirectoryView() {
                 </p>
                 <div className="mt-4">
                   {directory.data.items.map((item) => (
-                    <ProfessionalCard key={item.id} profile={item} />
+                    <ProfessionalCard key={item.id} profile={item} action={<MessageAction profile={item} />} />
                   ))}
                 </div>
                 <PagerFooter page={page} params={params} setSearchParams={setSearchParams} directory={directory} />
@@ -184,6 +187,47 @@ export function DirectoryView() {
 
 function Field({ children }: { children: ReactNode }) {
   return <div>{children}</div>
+}
+
+function MessageAction({ profile }: { profile: ProfessionalProfileResponse }) {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  if (user && user.id === profile.userId) return null
+
+  const open = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const thread = await messagingService.open(profile.userId)
+      navigate(`/threads/${thread.id}`)
+    } catch (err: unknown) {
+      setError(formatApiError(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {!user ? (
+        <ButtonLink to="/login" variant="outline">
+          Log in to message
+        </ButtonLink>
+      ) : !user.verified ? (
+        <ButtonLink to="/verify" variant="outline">
+          Verify to message
+        </ButtonLink>
+      ) : (
+        <Button variant="outline" disabled={loading} onClick={() => void open()}>
+          {loading ? 'Opening…' : 'Message'}
+        </Button>
+      )}
+      {error ? <span className="text-sm text-error">{error}</span> : null}
+    </div>
+  )
 }
 
 function RoleTab({

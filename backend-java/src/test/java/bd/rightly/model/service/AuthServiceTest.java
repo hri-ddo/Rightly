@@ -74,7 +74,7 @@ class AuthServiceTest {
                 jwtService,
                 csrfTokenGenerator,
                 cookieUtils,
-                new RightlyOtpProperties(5, 60),
+                new RightlyOtpProperties(5, 60, ""),
                 new RightlyJwtProperties("test-secret-minimum-32-characters-long", 168));
     }
 
@@ -154,6 +154,35 @@ class AuthServiceTest {
                 .isInstanceOf(ApiException.class)
                 .extracting(ex -> ((ApiException) ex).getStatus())
                 .isEqualTo(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    void verifyOtpAcceptsConfiguredDevCodeWithoutRedis() {
+        UUID id = UUID.randomUUID();
+        User user = user();
+        user.setId(id);
+        user.setEmail("user@example.com");
+
+        AuthService devAuth = new AuthService(
+                userRepository,
+                redisTemplate,
+                notificationGateway,
+                otpHasher,
+                jwtService,
+                csrfTokenGenerator,
+                cookieUtils,
+                new RightlyOtpProperties(5, 60, "123456"),
+                new RightlyJwtProperties("test-secret-minimum-32-characters-long", 168));
+
+        when(userRepository.findByEmailIgnoreCase("user@example.com")).thenReturn(Optional.of(user));
+        when(jwtService.createSessionToken(id)).thenReturn("jwt-token");
+        when(csrfTokenGenerator.generate()).thenReturn("csrf-token");
+
+        var result = devAuth.verifyOtp("user@example.com", null, "123456", response);
+
+        assertThat(result.user().email()).isEqualTo("user@example.com");
+        verify(redisTemplate, never()).opsForValue();
+        verify(cookieUtils).writeSession(eq(response), eq("jwt-token"), any());
     }
 
     private User user() {

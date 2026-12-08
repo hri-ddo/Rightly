@@ -78,6 +78,12 @@ function DashboardContent() {
         <h2 className="font-display text-xl text-ink">Workspace</h2>
         <ul className="mt-4 space-y-2 text-sm">
           <li>
+            <Link className="font-medium text-ink underline decoration-outline-variant underline-offset-2" to="/threads">
+              Messages
+            </Link>
+            <span className="text-on-surface-variant"> — private threads and meeting requests</span>
+          </li>
+          <li>
             <Link className="font-medium text-ink underline decoration-outline-variant underline-offset-2" to="/directory">
               Professional directory
             </Link>
@@ -95,8 +101,8 @@ function DashboardContent() {
       <section className="mt-10 border border-dashed border-outline-variant bg-surface-container-low/40 p-6">
         <h2 className="label-caps text-on-surface-variant">Later sprints</h2>
         <p className="mt-2 text-sm text-on-surface-variant">
-          Messaging, video calls, community, SOS alerts, and evidence vault are not available yet — no placeholder counts
-          are shown here.
+          Messaging is open. Community, SOS alerts, and the evidence vault are not available yet — no placeholder
+          counts are shown here.
         </p>
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[

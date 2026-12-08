@@ -102,7 +102,7 @@ public class AuthService {
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "OTP recently sent; please wait");
         }
 
-        String otp = generateOtp();
+        String otp = configuredDevCode().orElseGet(this::generateOtp);
         String hashed = otpHasher.hash(otp);
         redisTemplate
                 .opsForValue()
@@ -110,6 +110,10 @@ public class AuthService {
         redisTemplate
                 .opsForValue()
                 .set(sendKey, "1", Duration.ofSeconds(otpProperties.sendCooldownSeconds()));
+
+        if (configuredDevCode().isPresent()) {
+            return;
+        }
 
         String message = "Your Rightly verification code is: " + otp;
         try {
@@ -129,14 +133,16 @@ public class AuthService {
         User user = resolveUser(email, phone)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
 
-        String stored = redisTemplate.opsForValue().get(RedisKeys.otp(user.getId()));
-        if (stored == null) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "OTP expired or not requested");
+        if (!matchesDevCode(otp)) {
+            String stored = redisTemplate.opsForValue().get(RedisKeys.otp(user.getId()));
+            if (stored == null) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "OTP expired or not requested");
+            }
+            if (!stored.equals(otpHasher.hash(otp))) {
+                throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid OTP");
+            }
+            redisTemplate.delete(RedisKeys.otp(user.getId()));
         }
-        if (!stored.equals(otpHasher.hash(otp))) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid OTP");
-        }
-        redisTemplate.delete(RedisKeys.otp(user.getId()));
 
         String jwt = jwtService.createSessionToken(user.getId());
         String csrf = csrfTokenGenerator.generate();
@@ -168,6 +174,18 @@ public class AuthService {
             return userRepository.findByPhone(phone.trim());
         }
         return Optional.empty();
+    }
+
+    private Optional<String> configuredDevCode() {
+        String devCode = otpProperties.devCode();
+        if (devCode == null || devCode.isBlank()) {
+            return Optional.empty();
+        }
+        return Optional.of(devCode.trim());
+    }
+
+    private boolean matchesDevCode(String otp) {
+        return configuredDevCode().filter(code -> code.equals(otp == null ? "" : otp.trim())).isPresent();
     }
 
     String generateOtp() {

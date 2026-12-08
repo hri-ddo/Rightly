@@ -12,6 +12,7 @@ function VerifyForm() {
   const { refresh } = useAuth()
   const navigate = useNavigate()
   const videoRef = useRef<HTMLVideoElement>(null)
+  const nidInputRef = useRef<HTMLInputElement>(null)
   const [nidFile, setNidFile] = useState<File | null>(null)
   const [selfieFile, setSelfieFile] = useState<File | null>(null)
   const [cameraOn, setCameraOn] = useState(false)
@@ -118,12 +119,26 @@ function VerifyForm() {
         <form className="mt-8 space-y-4" onSubmit={(e) => void submitNid(e)}>
           <Label htmlFor="nid">NID image (JPEG or PNG)</Label>
           <input
+            ref={nidInputRef}
             id="nid"
             type="file"
-            accept="image/*"
-            className="block w-full text-sm"
-            onChange={(e) => setNidFile(e.target.files?.[0] ?? null)}
+            accept="image/jpeg,image/png"
+            className="sr-only"
+            tabIndex={-1}
+            onChange={(e) => {
+              setNidFile(e.target.files?.[0] ?? null)
+              setError(null)
+            }}
           />
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => nidInputRef.current?.click()}
+          >
+            Choose NID file
+          </Button>
+          <p className="text-sm text-on-surface">{nidFile ? nidFile.name : 'No file chosen'}</p>
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? 'Uploading…' : 'Upload NID'}
           </Button>

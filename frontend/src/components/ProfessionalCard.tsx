@@ -1,7 +1,14 @@
+import type { ReactNode } from 'react'
 import type { ProfessionalProfileResponse } from '../types/api'
 
 /** Single registry row — docket list, not a floating metric card. */
-export function ProfessionalCard({ profile }: { profile: ProfessionalProfileResponse }) {
+export function ProfessionalCard({
+  profile,
+  action,
+}: {
+  profile: ProfessionalProfileResponse
+  action?: ReactNode
+}) {
   const isLawyer = profile.role === 'LAWYER'
 
   return (
@@ -41,6 +48,7 @@ export function ProfessionalCard({ profile }: { profile: ProfessionalProfileResp
           </div>
         </dl>
       </div>
+      {action ? <div className="mt-4">{action}</div> : null}
     </article>
   )
 }

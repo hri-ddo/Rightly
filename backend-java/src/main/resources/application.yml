@@ -51,6 +51,7 @@ rightly:
   otp:
     ttl-minutes: 5
     send-cooldown-seconds: 60
+    dev-code: ${OTP_DEV_CODE:}
 
 springdoc:
   swagger-ui:

@@ -114,6 +114,11 @@
     text-transform: uppercase;
     color: var(--color-muted-olive);
   }
+
+  .transcript {
+    scrollbar-color: var(--color-outline) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 .material-symbols-outlined {

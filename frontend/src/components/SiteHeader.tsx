@@ -10,7 +10,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export function SiteHeader() {
-  const { user, logout } = useAuth()
+  const { user, loading, logout } = useAuth()
   const navigate = useNavigate()
 
   const onLogout = async () => {
@@ -42,10 +42,17 @@ export function SiteHeader() {
           <NavLink to="/dashboard" className={linkClass}>
             Dashboard
           </NavLink>
+          {user ? (
+            <NavLink to="/threads" className={linkClass}>
+              Messages
+            </NavLink>
+          ) : null}
         </nav>
 
         <div className="flex items-center gap-3">
-          {user ? (
+          {loading ? (
+            <span className="hidden h-8 w-28 animate-pulse rounded-default bg-inverse-on-surface/10 sm:inline-block" aria-hidden />
+          ) : user ? (
             <>
               <span className="hidden max-w-[8rem] truncate text-sm text-inverse-on-surface/80 sm:inline">
                 {user.fullName}

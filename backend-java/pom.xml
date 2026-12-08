@@ -15,7 +15,7 @@
     <artifactId>rightly-backend</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>Rightly Backend</name>
-    <description>Rightly Sprint 1 — Spring Boot API</description>
+    <description>Rightly Sprint 2 — Spring Boot API</description>
 
     <properties>
         <java.version>21</java.version>
@@ -45,6 +45,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>

@@ -84,6 +84,65 @@ psql rightly -c 'CREATE EXTENSION IF NOT EXISTS "pgcrypto";'
 psql rightly -c 'CREATE EXTENSION IF NOT EXISTS vector;'
 ```
 
+**Option C — Neon PostgreSQL:**
+
+A GitHub clone does not include a database. `.env` is gitignored, so each person creates their own after `rightly setup` and points the API at Neon. The React app never talks to Neon. It only talks to the API on port 8081.
+
+In the Neon dashboard, copy the connection string from the **direct** host. The hostname must not contain `-pooler`. Flyway needs that direct connection. A Neon string looks like:
+
+```text
+postgresql://USER:PASSWORD@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require
+```
+
+Split it into these four lines in the root `.env`. Leave Redis, Mailpit, storage, and `JWT_SECRET` as the local values from `.env.example`.
+
+```bash
+DATABASE_URL=jdbc:postgresql://ep-xxxx.region.aws.neon.tech/neondb?sslmode=require
+POSTGRES_USER=USER
+POSTGRES_PASSWORD=PASSWORD
+POSTGRES_DB=neondb
+```
+
+`sslmode=require` stays on the JDBC URL. Do not commit `.env`, and do not put the Neon password in `frontend/.env`. Each teammate can use their own Neon project, or you can send the connection string privately. It never belongs in the GitHub repo.
+
+In the Neon SQL Editor, run this once before the first API start:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+```
+
+Neon replaces Postgres only. OTP codes and email still need local Redis and Mailpit. Start those two and skip `rightly infra` — that command also starts a local Postgres, which the API will not use once `DATABASE_URL` points at Neon.
+
+```bash
+brew install redis mailpit
+brew services start redis mailpit
+```
+
+Docker users can start the non-Postgres services instead:
+
+```bash
+docker compose up -d redis mailpit minio minio-init
+```
+
+`rightly api` loads `.env` only when those variables are not already exported. If an old shell still has localhost values, unset them, then start the API and the UI:
+
+```bash
+source .venv/bin/activate
+unset DATABASE_URL POSTGRES_USER POSTGRES_PASSWORD POSTGRES_DB
+rightly api
+```
+
+In a second terminal: `source .venv/bin/activate` then `rightly ui`. Open http://localhost:5173. The first `rightly api` runs Flyway migrations V1–V4 on the empty Neon database and seeds twelve professionals plus four verified client accounts (`client.ayesha@rightly.local`, `client.rahim@rightly.local`, `client.sadia@rightly.local`, `client.farzana@rightly.local`). Restarting the API adds any of those accounts that are still missing.
+
+Confirm the connection:
+
+1. http://localhost:8081/api/health shows `postgres` and `redis` as **UP**
+2. http://localhost:8081/api/directory returns the twelve demo professionals
+3. In Neon, `flyway_schema_history` has versions 1–4 with `success = true`, and `professional_profiles` contains twelve rows
+
+To return to local PostgreSQL, restore the localhost values from `.env.example`, start local Postgres, and restart the API. Neither database is deleted. Records stay in the database that was active when they were created.
+
 ### 4. Run the app (three terminals)
 
 Activate `.venv` in each terminal:
@@ -97,6 +156,8 @@ source .venv/bin/activate
 | 1 | `rightly infra` | (once per session; skip if already up) |
 | 2 | `rightly api` | http://localhost:8081 |
 | 3 | `rightly ui` | http://localhost:5173 |
+
+On **Option C (Neon)**, skip terminal 1. Redis and Mailpit are already running, and `rightly infra` would also start a local Postgres the API is not using.
 
 Open **http://localhost:5173** in the browser.
 
@@ -178,7 +239,7 @@ Sprint 4 placeholder: `pip install -e ".[ai]"` then `rightly ai` → http://loca
 | Home **network error** | API not running or wrong `frontend/.env` `VITE_API_URL` |
 | No OTP email | Start Mailpit; open http://localhost:8025 |
 | Verification upload fails | Path B: ensure `RIGHTLY_STORAGE_DRIVER=filesystem`. Path A: start MinIO via Docker |
-| Postgres connection refused | `brew services start postgresql@17` or `docker compose up -d postgres` |
+| Postgres connection refused | Local Postgres: `brew services start postgresql@17` or `docker compose up -d postgres`. Neon: use the direct host and `sslmode=require`, then restart with `rightly api` |
 | `mvn` / `java` not found | Install JDK 21+ and Maven, add to PATH |
 
 ---
