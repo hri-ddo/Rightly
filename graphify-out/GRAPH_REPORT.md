@@ -1,16 +1,16 @@
 # Graph Report - CSE370  (2026-12-08)
 
 ## Corpus Check
-- 170 files · ~325,407 words
+- 204 files · ~337,404 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1149 nodes · 2702 edges · 70 communities (64 shown, 6 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 348 edges (avg confidence: 0.79)
+- 1397 nodes · 3322 edges · 72 communities (66 shown, 6 thin omitted)
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 426 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `612dab61`
+- Built from commit: `8a8a1b86`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -60,7 +60,6 @@
 - DashboardService.java
 - ProfileService.java
 - SchedulingServiceTest.java
-- MeetingRepository
 - AppRouter.tsx
 - 3. Feature-by-Feature Data Flow
 - .requestOtp
@@ -77,30 +76,33 @@
 - SchedulingServiceTest.java
 - JwtAuthenticationFilter.java
 - AuthServiceTest.java
-- JpaRepository
-- .toThreadResponse
+- MeetingRepository
 - SecurityConfig.java
 - Q: Redesign ChatView with WhatsApp/Messenger breathing room
+- .requireUserId
 - Q: create lawyer and customer test accounts with login credentials
 - Q: Complete Sprint 2 messaging scheduling and WebRTC
+- DirectoryView.tsx
+- CookieUtils
+- .toThreadResponse
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 67 edges
-2. `ApiException` - 50 edges
+1. `User` - 70 edges
+2. `ApiException` - 69 edges
 3. `ProfessionalProfile` - 48 edges
 4. `Meeting` - 42 edges
-5. `SchedulingService` - 40 edges
-6. `UserRepository` - 35 edges
-7. `MessagingService` - 34 edges
-8. `ProfessionalProfileRepository` - 30 edges
-9. `AvailabilitySlot` - 29 edges
-10. `AuthService` - 29 edges
+5. `MessagingService` - 42 edges
+6. `SchedulingService` - 41 edges
+7. `UserRepository` - 38 edges
+8. `Message` - 33 edges
+9. `AuthService` - 32 edges
+10. `ProfessionalProfileRepository` - 30 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `HoursEditor()` --indirect_call--> `when()`  [INFERRED]
+  frontend/src/views/ProfileEditView.tsx → frontend/src/components/HomeSidebar.tsx
 - `ProfessionalSeedRunner` --references--> `ProfessionalProfileRepository`  [EXTRACTED]
   backend-java/src/main/java/bd/rightly/config/ProfessionalSeedRunner.java → backend-java/src/main/java/bd/rightly/model/repository/ProfessionalProfileRepository.java
-- `ProfessionalSeedRunner` --references--> `UserRepository`  [EXTRACTED]
-  backend-java/src/main/java/bd/rightly/config/ProfessionalSeedRunner.java → backend-java/src/main/java/bd/rightly/model/repository/UserRepository.java
 - `ProfessionalSeed` --references--> `Role`  [EXTRACTED]
   backend-java/src/main/java/bd/rightly/config/ProfessionalSeedRunner.java → backend-java/src/main/java/bd/rightly/model/entity/Role.java
 - `MeetingController` --references--> `SchedulingService`  [EXTRACTED]
@@ -111,35 +113,31 @@
 ## Import Cycles
 - None detected.
 
-## Communities (70 total, 6 thin omitted)
+## Communities (72 total, 6 thin omitted)
 
 ### Community 0 - "AuthService"
-Cohesion: 0.06
-Nodes (40): ConfigurationProperties, RightlyJwtProperties, ConfigurationProperties, RightlyOtpProperties, RedisKeys, AuthController, GetMapping, HttpServletResponse (+32 more)
+Cohesion: 0.05
+Nodes (42): ConfigurationProperties, RightlyJwtProperties, ConfigurationProperties, RightlyOtpProperties, RedisKeys, AuthController, GetMapping, HttpServletResponse (+34 more)
 
 ### Community 1 - "UserRepository"
-Cohesion: 0.06
-Nodes (43): ConfigurationProperties, RightlyCorsProperties, Configuration, Override, WebSocketConfig, CallSignalingController, CloseStatus, Component (+35 more)
+Cohesion: 0.05
+Nodes (47): CorsConfig, Bean, Configuration, ConfigurationProperties, RightlyCorsProperties, Configuration, Override, WebSocketConfig (+39 more)
 
 ### Community 2 - "CookieUtils"
 Cohesion: 0.09
-Nodes (24): AuthUserPrincipal, Bean, Configuration, SecurityConfig, CookieNames, CsrfValidationFilter, Component, FilterChain (+16 more)
+Nodes (23): AuthUserPrincipal, Bean, Configuration, SecurityConfig, CookieNames, CsrfValidationFilter, Component, FilterChain (+15 more)
 
 ### Community 3 - "User"
-Cohesion: 0.13
-Nodes (19): AuthContext, AuthContextValue, apiClient, authService, OtpVerifyPayload, dashboardService, directoryService, profileService (+11 more)
+Cohesion: 0.11
+Nodes (15): ProfessionalCard(), apiClient, calendarService, dashboardService, directoryService, profileService, weatherService, CalendarOverview (+7 more)
 
 ### Community 4 - "AuthController.java"
-Cohesion: 0.25
-Nodes (5): Override, Service, LocalIdentityVerifier, ObjectStat, ObjectStorage
+Cohesion: 0.50
+Nodes (3): Answer, Q: Add a home sidebar with Open-Meteo weather and Google Calendar work tracking, Source Nodes
 
 ### Community 5 - "ProfessionalProfile"
-Cohesion: 0.39
-Nodes (5): MultipartFile, PostMapping, RequestMapping, RestController, VerificationController
-
-### Community 6 - "ApiException"
-Cohesion: 0.22
-Nodes (4): Entity, Table, Meeting, Test
+Cohesion: 0.13
+Nodes (14): ConfigurationProperties, RightlyNewsProperties, NewsArticleResponse, GetMapping, RequestMapping, RestController, NewsController, Cache (+6 more)
 
 ### Community 7 - "Role"
 Cohesion: 0.05
@@ -154,12 +152,12 @@ Cohesion: 0.31
 Nodes (8): ErrorResponse, GlobalExceptionHandler, HttpServletRequest, Logger, ResponseEntity, ExceptionHandler, MethodArgumentNotValidException, RestControllerAdvice
 
 ### Community 10 - "CorsConfig.java"
-Cohesion: 0.21
+Cohesion: 0.23
 Nodes (9): ProfessionalProfileResponse, ProfileUpdateRequest, PutMapping, RequestMapping, RestController, ProfileController, Service, Transactional (+1 more)
 
 ### Community 11 - "ProfileController.java"
-Cohesion: 0.21
-Nodes (7): MessageResponse, MessagePush, ObjectMapper, Service, StringRedisTemplate, Transactional, MessagingService
+Cohesion: 0.16
+Nodes (10): Query, MessageRepository, MessagePush, MultipartFile, ObjectMapper, Service, StringRedisTemplate, Transactional (+2 more)
 
 ### Community 12 - "LocalNotificationGateway"
 Cohesion: 0.36
@@ -170,8 +168,8 @@ Cohesion: 0.48
 Nodes (5): Bean, Configuration, StringRedisTemplate, RedisConfig, RedisConnectionFactory
 
 ### Community 14 - "MinioConfig.java"
-Cohesion: 0.29
-Nodes (7): ConfigurationProperties, RightlyMinioProperties, Component, ConditionalOnProperty, MinioClient, Override, MinioObjectStorage
+Cohesion: 0.08
+Nodes (21): Bean, ConditionalOnProperty, Configuration, MinioClient, MinioConfig, ConfigurationProperties, RightlyMinioProperties, ConfigurationProperties (+13 more)
 
 ### Community 15 - "RightlyConfig.java"
 Cohesion: 0.83
@@ -202,8 +200,8 @@ Cohesion: 0.08
 Nodes (22): Authentication (FR-01), Data stores, Directory (FR-10/11), Infrastructure, MVC boundaries, Rightly Architecture (concise), Verification (FR-02), 1. Clone and enter the repo (+14 more)
 
 ### Community 23 - "SafetyLayout.tsx"
-Cohesion: 0.24
-Nodes (6): CrisisBar(), SiteFooter(), SiteHeader(), useQuickExit(), SafetyLayout(), triggerQuickExit()
+Cohesion: 0.08
+Nodes (25): ConfigurationProperties, RightlyGoogleProperties, CalendarConnectResponse, CalendarController, GetMapping, HttpServletResponse, Logger, RequestMapping (+17 more)
 
 ### Community 24 - "plugins"
 Cohesion: 0.22
@@ -214,88 +212,84 @@ Cohesion: 0.50
 Nodes (3): Expanding the Oxlint configuration, React Compiler, React + TypeScript + Vite
 
 ### Community 26 - "tsconfig.json"
-Cohesion: 0.19
-Nodes (8): ConfigurationProperties, RightlyStorageProperties, FilesystemObjectStorage, Component, ConditionalOnProperty, Override, files, references
+Cohesion: 0.20
+Nodes (12): Day, WeatherResponse, GetMapping, RequestMapping, RestController, WeatherController, Cache, Logger (+4 more)
 
 ### Community 28 - "cli.py"
 Cohesion: 0.14
 Nodes (34): Namespace, Path, cmd_ai(), cmd_api(), cmd_doctor(), cmd_infra(), cmd_infra_docker(), cmd_infra_down() (+26 more)
 
 ### Community 29 - "ApiException"
-Cohesion: 0.14
-Nodes (5): MeetingStatus, ACCEPTED, DECLINED, REQUESTED, MeetingResponse
+Cohesion: 0.31
+Nodes (3): BeforeEach, ExtendWith, SchedulingServiceTest
 
 ### Community 30 - "DirectoryView.tsx"
-Cohesion: 0.16
-Nodes (15): RequireAuth(), Button(), ButtonLink(), ButtonProps, Variant, variantClass, EmptyState(), ErrorState() (+7 more)
+Cohesion: 0.14
+Nodes (13): CrisisBar(), NotificationBell(), relativeTime(), SiteFooter(), initials(), ProfileMenu(), SiteHeader(), useQuickExit() (+5 more)
 
 ### Community 31 - "SchedulingService"
-Cohesion: 0.11
-Nodes (18): AvailabilityController, GetMapping, PutMapping, RequestMapping, RestController, AvailabilityReplaceRequest, SlotWindow, AvailabilitySlotResponse (+10 more)
+Cohesion: 0.13
+Nodes (16): AvailabilityController, GetMapping, PutMapping, RequestMapping, RestController, AvailabilityReplaceRequest, SlotWindow, AvailabilitySlotResponse (+8 more)
 
 ### Community 32 - "User"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (3): Entity, Table, Thread
 
 ### Community 33 - "AvailabilitySlot"
-Cohesion: 0.19
-Nodes (4): AvailabilitySlot, Entity, Table, AvailabilitySlotResponse
+Cohesion: 0.14
+Nodes (8): AvailabilitySlot, Entity, Table, AvailabilitySlotRepository, Query, AvailabilitySlotResponse, Lock, Modifying
 
 ### Community 34 - "Meeting"
-Cohesion: 0.19
-Nodes (12): DirectoryController, GetMapping, RequestMapping, RestController, DirectoryPageResponse, DirectoryService, DirectoryPageResponse, ObjectMapper (+4 more)
+Cohesion: 0.12
+Nodes (5): Entity, Table, ProfessionalProfile, ProfessionalProfileResponse, ProfessionalProfileResponse
 
 ### Community 35 - "MessageController.java"
-Cohesion: 0.19
-Nodes (8): CreateThreadRequest, SendMessageRequest, ThreadResponse, GetMapping, PostMapping, RequestMapping, RestController, MessageController
+Cohesion: 0.17
+Nodes (11): AttachmentResponse, MessageResponse, SendMessageRequest, GetMapping, MultipartFile, PostMapping, RequestMapping, ResponseEntity (+3 more)
 
 ### Community 36 - "ProfileEditView.tsx"
-Cohesion: 0.17
-Nodes (19): Alert(), Variant, Input(), Label(), Select(), TextArea(), useAuth(), verificationService (+11 more)
+Cohesion: 0.12
+Nodes (28): Button(), Input(), Label(), Select(), TextArea(), AuthContext, AuthContextValue, useAuth() (+20 more)
 
 ### Community 37 - "MessagingService"
-Cohesion: 0.31
-Nodes (9): ApplicationArguments, ApplicationRunner, ClientSeed, Component, Logger, Override, Transactional, ProfessionalSeed (+1 more)
+Cohesion: 0.15
+Nodes (11): ApplicationArguments, ApplicationRunner, ClientSeed, Component, Logger, Override, Transactional, ProfessionalSeed (+3 more)
 
 ### Community 38 - "DirectoryService.java"
-Cohesion: 0.06
-Nodes (14): Entity, Table, ProfessionalProfile, Entity, Table, User, AuthSessionResult, UserResponse (+6 more)
+Cohesion: 0.16
+Nodes (5): Entity, Table, User, UserResponse, NotificationGateway
 
 ### Community 39 - ".requireUserId"
-Cohesion: 0.19
-Nodes (8): CreateMeetingRequest, MeetingResponse, GetMapping, PostMapping, RequestMapping, RestController, MeetingController, SecurityUtils
+Cohesion: 0.08
+Nodes (16): Inbox, NotificationResponse, GetMapping, PostMapping, RequestMapping, RestController, NotificationController, AppNotification (+8 more)
 
 ### Community 40 - "Message"
-Cohesion: 0.22
-Nodes (4): Entity, Table, Message, MessageResponse
+Cohesion: 0.12
+Nodes (5): Entity, Table, Message, AttachmentFile, MessageResponse
 
 ### Community 41 - "MessagingServiceTest"
-Cohesion: 0.18
-Nodes (9): Query, ThreadRepository, WebPushGateway, BeforeEach, ExtendWith, StringRedisTemplate, Test, ValueOperations (+1 more)
+Cohesion: 0.20
+Nodes (8): Query, ThreadRepository, BeforeEach, ExtendWith, StringRedisTemplate, Test, ValueOperations, MessagingServiceTest
 
 ### Community 42 - "ChatView.tsx"
-Cohesion: 0.21
-Nodes (15): useRealtimeSocket(), messagingService, realtimeUrl(), schedulingService, AvailabilitySlotResponse, MeetingResponse, MessageResponse, ThreadResponse (+7 more)
+Cohesion: 0.14
+Nodes (24): useRealtimeSocket(), messagingService, realtimeUrl(), schedulingService, AvailabilitySlotResponse, MeetingResponse, MeetingStatus, MessageAttachment (+16 more)
 
 ### Community 43 - "DashboardService.java"
 Cohesion: 0.12
-Nodes (15): DashboardController, GetMapping, RequestMapping, RestController, DashboardSummaryResponse, VerificationStatus, PENDING, REJECTED (+7 more)
+Nodes (14): DashboardController, GetMapping, RequestMapping, RestController, DashboardSummaryResponse, VerificationStatus, PENDING, REJECTED (+6 more)
 
 ### Community 44 - "ProfileService.java"
-Cohesion: 0.28
-Nodes (6): ApiException, MultipartFile, Service, Transactional, VerificationService, HttpStatus
+Cohesion: 0.23
+Nodes (4): Entity, Table, Meeting, Test
 
 ### Community 45 - "SchedulingServiceTest.java"
-Cohesion: 0.36
-Nodes (3): ProfessionalProfileRepository, Query, UserRepository
-
-### Community 46 - "MeetingRepository"
-Cohesion: 0.16
-Nodes (10): Query, MeetingRepository, CallSignalingService, Service, JoinResult, SignalRelay, CallSignalingServiceTest, BeforeEach (+2 more)
+Cohesion: 0.50
+Nodes (3): Answer, Q: Create more dummy accounts for testing, Source Nodes
 
 ### Community 47 - "AppRouter.tsx"
 Cohesion: 0.19
-Nodes (9): App(), AuthProvider(), AppRouter(), CallView(), ChatView(), CreateAccountView(), DashboardView(), EmergencyView() (+1 more)
+Nodes (9): App(), AuthProvider(), AppRouter(), CallView(), ChatView(), DashboardView(), DirectoryView(), EmergencyView() (+1 more)
 
 ### Community 48 - "3. Feature-by-Feature Data Flow"
 Cohesion: 0.17
@@ -306,12 +300,12 @@ Cohesion: 0.50
 Nodes (3): Answer, Q: How is Rightly connected to Neon?, Source Nodes
 
 ### Community 50 - ".toThreadResponse"
-Cohesion: 0.48
-Nodes (5): Bean, ConditionalOnProperty, Configuration, MinioClient, MinioConfig
+Cohesion: 0.50
+Nodes (3): Answer, Q: when another developer wants to get the db access of neon how can he do so?, Source Nodes
 
 ### Community 51 - "useAuth"
-Cohesion: 0.21
-Nodes (8): ProfessionalCard(), AsyncResourceState, useAsyncResource(), ProfessionalProfileResponse, DashboardContent(), DirectoryView(), DirectoryRegister(), react
+Cohesion: 0.50
+Nodes (3): Answer, Q: what was the dummy account created for testing, Source Nodes
 
 ### Community 52 - "LocalWebPushGateway"
 Cohesion: 0.47
@@ -330,20 +324,20 @@ Cohesion: 0.50
 Nodes (3): Answer, Q: Neon PostgreSQL switch local dev env handling, Source Nodes
 
 ### Community 61 - "SchedulingServiceTest.java"
-Cohesion: 0.60
-Nodes (3): Query, MessageRepository, JpaRepository
+Cohesion: 0.13
+Nodes (20): DirectoryController, GetMapping, RequestMapping, RestController, DirectoryPageResponse, Role, LAWYER, PSYCHIATRIST (+12 more)
 
 ### Community 62 - "JwtAuthenticationFilter.java"
-Cohesion: 0.25
-Nodes (6): firstName(), MemberAction, memberActions(), MemberHome(), nextStep(), rolePhrase()
+Cohesion: 0.10
+Nodes (24): EventCopy(), HomeSidebar(), when(), workItems(), NewsPost(), NewsScroll(), PLACES, publishedLabel() (+16 more)
 
-### Community 64 - "JpaRepository"
-Cohesion: 0.25
-Nodes (7): Role, LAWYER, PSYCHIATRIST, USER, Page, Query, Pageable
+### Community 63 - "AuthServiceTest.java"
+Cohesion: 0.17
+Nodes (10): MultipartFile, PostMapping, RequestMapping, RestController, VerificationController, IdentityVerifier, MultipartFile, Service (+2 more)
 
-### Community 65 - ".toThreadResponse"
-Cohesion: 0.53
-Nodes (4): CorsConfig, Bean, Configuration, CorsConfigurationSource
+### Community 65 - "MeetingRepository"
+Cohesion: 0.17
+Nodes (10): Query, MeetingRepository, CallSignalingService, Service, JoinResult, SignalRelay, CallSignalingServiceTest, BeforeEach (+2 more)
 
 ### Community 66 - "SecurityConfig.java"
 Cohesion: 0.50
@@ -353,6 +347,10 @@ Nodes (3): Answer, Q: Place a Choose NID file button on identity verification, S
 Cohesion: 0.50
 Nodes (3): Answer, Q: Redesign ChatView with WhatsApp/Messenger breathing room, Source Nodes
 
+### Community 68 - ".requireUserId"
+Cohesion: 0.13
+Nodes (12): CreateMeetingRequest, MeetingResponse, GetMapping, PostMapping, RequestMapping, RestController, MeetingController, MeetingStatus (+4 more)
+
 ### Community 70 - "Q: create lawyer and customer test accounts with login credentials"
 Cohesion: 0.50
 Nodes (3): Answer, Q: create lawyer and customer test accounts with login credentials, Source Nodes
@@ -361,20 +359,32 @@ Nodes (3): Answer, Q: create lawyer and customer test accounts with login creden
 Cohesion: 0.50
 Nodes (3): Answer, Q: Complete Sprint 2 messaging scheduling and WebRTC, Source Nodes
 
+### Community 72 - "DirectoryView.tsx"
+Cohesion: 0.16
+Nodes (14): RequireAuth(), ButtonLink(), ButtonProps, Variant, variantClass, EmptyState(), ErrorState(), LoadingBlock() (+6 more)
+
+### Community 73 - "CookieUtils"
+Cohesion: 0.27
+Nodes (4): Override, Service, LocalIdentityVerifier, ObjectStorage
+
+### Community 74 - ".toThreadResponse"
+Cohesion: 0.23
+Nodes (3): CreateThreadRequest, ThreadResponse, ThreadResponse
+
 ## Knowledge Gaps
-- **158 isolated node(s):** `bd.rightly:rightly-backend`, `REQUESTED`, `ACCEPTED`, `DECLINED`, `USER` (+153 more)
+- **170 isolated node(s):** `bd.rightly:rightly-backend`, `REQUESTED`, `ACCEPTED`, `DECLINED`, `USER` (+165 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ApiException` connect `ProfileService.java` to `AuthService`, `UserRepository`, `DirectoryService.java`, `.requireUserId`, `ApiException`, `GlobalExceptionHandler.java`, `CorsConfig.java`, `ProfileController.java`, `MeetingRepository`, `MinioConfig.java`, `tsconfig.json`, `SchedulingService`, `ApiException`, `AuthServiceTest.java`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
-- **Why does `User` connect `DirectoryService.java` to `JpaRepository`, `User`, `AuthService`, `ApiException`, `Message`, `MessagingServiceTest`, `DashboardService.java`, `ProfileService.java`, `SchedulingServiceTest.java`, `MeetingRepository`, `ProfileController.java`, `SchedulingService`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
-- **Why does `SchedulingService` connect `SchedulingService` to `AuthService`, `AvailabilitySlot`, `DirectoryService.java`, `.requireUserId`, `ApiException`, `SchedulingServiceTest.java`, `MeetingRepository`, `MeetingReminderScheduler`, `ApiException`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Why does `ApiException` connect `SchedulingService` to `AuthService`, `UserRepository`, `ProfessionalProfile`, `ApiException`, `GlobalExceptionHandler.java`, `CorsConfig.java`, `ProfileController.java`, `MinioConfig.java`, `SafetyLayout.tsx`, `tsconfig.json`, `ApiException`, `Meeting`, `DirectoryService.java`, `.requireUserId`, `Message`, `ProfileService.java`, `AuthServiceTest.java`, `MeetingRepository`, `.requireUserId`, `.toThreadResponse`?**
+  _High betweenness centrality (0.186) - this node is a cross-community bridge._
+- **Why does `User` connect `DirectoryService.java` to `User`, `MeetingRepository`, `Meeting`, `AuthService`, `MessagingService`, `.requireUserId`, `Message`, `MessagingServiceTest`, `DashboardService.java`, `ProfileService.java`, `ProfileController.java`, `ApiException`, `SchedulingService`, `SchedulingServiceTest.java`, `AuthServiceTest.java`?**
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Why does `MessagingService` connect `ProfileController.java` to `UserRepository`, `MessageController.java`, `MessagingService`, `DirectoryService.java`, `.requireUserId`, `Message`, `MessagingServiceTest`, `.toThreadResponse`, `CookieUtils`, `SchedulingServiceTest.java`?**
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `User` (e.g. with `.seedClient()` and `.seedProfessional()`) actually correct?**
   _`User` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `ProfessionalProfile` (e.g. with `.seedProfessional()` and `.acceptedMeeting()`) actually correct?**
@@ -382,4 +392,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `Meeting` (e.g. with `.acceptGeneratesRoomCodeAndDeclineReleasesTheSlot()` and `.reminderIsSentOnceInsideTheHalfHourWindow()`) actually correct?**
   _`Meeting` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `bd.rightly:rightly-backend`, `REQUESTED`, `ACCEPTED` to the rest of the system?**
-  _158 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _170 weakly-connected nodes found - possible documentation gaps or missing edges._

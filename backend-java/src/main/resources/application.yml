@@ -16,6 +16,10 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   data:
     redis:
       url: ${REDIS_URL:redis://localhost:6379}
@@ -52,6 +56,13 @@ rightly:
     ttl-minutes: 5
     send-cooldown-seconds: 60
     dev-code: ${OTP_DEV_CODE:}
+  news:
+    api-key: ${NEWSDATA_API_KEY:}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8081/api/calendar/google/callback}
+    app-home: ${GOOGLE_APP_HOME:http://localhost:5173}
 
 springdoc:
   swagger-ui:

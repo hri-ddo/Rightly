@@ -91,12 +91,72 @@ export interface ThreadResponse {
   lastMessagePreview: string | null
 }
 
+export interface WeatherDay {
+  date: string
+  label: string
+  highC: number
+  lowC: number
+  condition: string
+}
+
+export interface WeatherForecast {
+  place: string
+  temperatureC: number
+  condition: string
+  days: WeatherDay[]
+}
+
+export interface CalendarEvent {
+  id: string
+  title: string
+  start: string | null
+  href: string | null
+}
+
+export interface CalendarOverview {
+  configured: boolean
+  connected: boolean
+  events: CalendarEvent[]
+}
+
+export interface NewsArticle {
+  id: string
+  title: string
+  description: string | null
+  url: string
+  imageUrl: string | null
+  source: string | null
+  publishedAt: string | null
+  place: string | null
+}
+
+export interface NotificationResponse {
+  id: string
+  title: string
+  body: string
+  href: string
+  createdAt: string
+  unread: boolean
+}
+
+export interface NotificationInbox {
+  unreadCount: number
+  items: NotificationResponse[]
+}
+
+export interface MessageAttachment {
+  fileName: string
+  contentType: string
+  sizeBytes: number
+}
+
 export interface MessageResponse {
   id: string
   threadId: string
   senderId: string
   body: string
   sentAt: string
+  attachment: MessageAttachment | null
 }
 
 export interface AvailabilitySlotResponse {

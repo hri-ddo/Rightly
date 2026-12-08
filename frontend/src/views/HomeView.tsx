@@ -4,6 +4,8 @@ import { dashboardService } from '../services/dashboardService'
 import { useAuth } from '../context/AuthContext'
 import { ButtonLink } from '../components/ui/Button'
 import { Alert } from '../components/ui/Alert'
+import { HomeSidebar } from '../components/HomeSidebar'
+import { NewsScroll } from '../components/NewsScroll'
 import { useAsyncResource } from '../hooks/useAsyncResource'
 import type { Role, UserResponse, VerificationStatus } from '../types/api'
 
@@ -21,10 +23,24 @@ export function HomeView() {
   return <GuestHome />
 }
 
+function HomeFeed({ user }: { user: UserResponse | null }) {
+  return (
+    <div className="mx-auto grid w-full max-w-7xl items-start gap-8 px-4 pt-2 lg:grid-cols-12 lg:gap-12 lg:px-12">
+      <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
+        <NewsScroll />
+      </div>
+      <aside className="order-1 lg:sticky lg:top-28 lg:order-2 lg:col-span-5">
+        <HomeSidebar user={user} />
+      </aside>
+    </div>
+  )
+}
+
 function GuestHome() {
   return (
     <section className="w-full">
-      <div className="border-b border-parchment-border bg-surface-container-low py-10 lg:py-14">
+      <HomeFeed user={null} />
+      <div className="border-y border-parchment-border bg-surface-container-low py-10 lg:py-14">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 lg:grid-cols-12 lg:gap-14 lg:px-12">
           <div className="lg:col-span-7">
             <h1 className="font-display text-3xl leading-tight tracking-tight text-ink lg:text-5xl lg:tracking-tighter">
@@ -63,7 +79,8 @@ function MemberHome({ user }: { user: UserResponse }) {
 
   return (
     <section className="w-full">
-      <div className="border-b border-parchment-border bg-surface-container-low py-10 lg:py-14">
+      <HomeFeed user={user} />
+      <div className="border-y border-parchment-border bg-surface-container-low py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 lg:px-12">
           <h1 className="max-w-3xl font-display text-3xl leading-tight tracking-tight text-ink lg:text-5xl lg:tracking-tighter">
             Welcome back, {name}.

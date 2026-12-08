@@ -51,12 +51,20 @@ class SchedulingServiceTest {
     @Mock
     private NotificationGateway notificationGateway;
 
+    @Mock
+    private AppNotificationService appNotifications;
+
     private SchedulingService schedulingService;
 
     @BeforeEach
     void setUp() {
         schedulingService = new SchedulingService(
-                slotRepository, meetingRepository, profileRepository, userRepository, notificationGateway);
+                slotRepository,
+                meetingRepository,
+                profileRepository,
+                userRepository,
+                notificationGateway,
+                appNotifications);
     }
 
     @Test

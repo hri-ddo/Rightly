@@ -64,11 +64,15 @@
   "62": "JwtAuthenticationFilter.java",
   "63": "AuthServiceTest.java",
   "64": "JpaRepository",
-  "65": ".toThreadResponse",
+  "65": "MeetingRepository",
   "66": "SecurityConfig.java",
   "67": "Q: Redesign ChatView with WhatsApp/Messenger breathing room",
-  "68": "CookieUtils",
-  "69": "JwtService",
+  "68": ".requireUserId",
+  "69": ".send",
   "70": "Q: create lawyer and customer test accounts with login credentials",
-  "71": "Q: Complete Sprint 2 messaging scheduling and WebRTC"
+  "71": "Q: Complete Sprint 2 messaging scheduling and WebRTC",
+  "72": "DirectoryView.tsx",
+  "73": "CookieUtils",
+  "74": ".toThreadResponse",
+  "75": "AvailabilitySlotRepository.java"
 }

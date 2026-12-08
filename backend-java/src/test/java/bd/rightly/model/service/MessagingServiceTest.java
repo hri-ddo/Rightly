@@ -27,6 +27,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.mock.web.MockMultipartFile;
 
 @ExtendWith(MockitoExtension.class)
 class MessagingServiceTest {
@@ -61,6 +62,12 @@ class MessagingServiceTest {
     @Mock
     private MessagePush messagePush;
 
+    @Mock
+    private ObjectStorage objectStorage;
+
+    @Mock
+    private AppNotificationService appNotifications;
+
     private MessagingService messagingService;
     private User lowUser;
     private User highUser;
@@ -77,7 +84,9 @@ class MessagingServiceTest {
                 notificationGateway,
                 webPushGateway,
                 messagePush,
-                objectMapper);
+                objectMapper,
+                objectStorage,
+                appNotifications);
         lowUser = verifiedUser(LOW, "ada@rightly.local", null);
         highUser = verifiedUser(HIGH, "bo@rightly.local", null);
     }
@@ -152,6 +161,31 @@ class MessagingServiceTest {
         verify(notificationGateway, never()).sendEmail(any(), any(), any());
         verify(notificationGateway, never()).sendSms(any(), any());
         verify(messagePush, times(2)).push(any(), any());
+    }
+
+    @Test
+    void attachmentOnlyMessageStoresTheFile() {
+        Thread thread = new Thread();
+        thread.setId(UUID.randomUUID());
+        thread.setParticipantA(lowUser);
+        thread.setParticipantB(highUser);
+        when(userRepository.findById(LOW)).thenReturn(Optional.of(lowUser));
+        when(threadRepository.findDetailedById(thread.getId())).thenReturn(Optional.of(thread));
+        when(messageRepository.save(any(Message.class))).thenAnswer(invocation -> {
+            Message message = invocation.getArgument(0);
+            message.setId(UUID.randomUUID());
+            return message;
+        });
+        when(redisTemplate.hasKey("rightly:presence:" + HIGH)).thenReturn(true);
+
+        var file = new MockMultipartFile("file", "note.pdf", "application/pdf", new byte[] {1, 2, 3});
+        var response = messagingService.send(LOW, thread.getId(), "  ", file);
+
+        assertThat(response.body()).isEmpty();
+        assertThat(response.attachment().fileName()).isEqualTo("note.pdf");
+        assertThat(response.attachment().contentType()).isEqualTo("application/pdf");
+        assertThat(response.attachment().sizeBytes()).isEqualTo(3);
+        verify(objectStorage).put(any(), any(), org.mockito.ArgumentMatchers.eq(3L), org.mockito.ArgumentMatchers.eq("application/pdf"));
     }
 
     private static User verifiedUser(UUID id, String email, String phone) {

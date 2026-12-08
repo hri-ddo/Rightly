@@ -24,10 +24,7 @@ public class FilesystemObjectStorage implements ObjectStorage {
     @Override
     public void put(String key, InputStream content, long size, String contentType) {
         try {
-            Path target = root.resolve(key).normalize();
-            if (!target.startsWith(root)) {
-                throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid object key");
-            }
+            Path target = resolve(key);
             Files.createDirectories(target.getParent());
             Files.copy(content, target, StandardCopyOption.REPLACE_EXISTING);
             if (contentType != null && !contentType.isBlank()) {
@@ -39,9 +36,22 @@ public class FilesystemObjectStorage implements ObjectStorage {
     }
 
     @Override
+    public InputStream get(String key) {
+        Path target = resolve(key);
+        if (!Files.isRegularFile(target)) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "File not found");
+        }
+        try {
+            return Files.newInputStream(target);
+        } catch (IOException e) {
+            throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to read file");
+        }
+    }
+
+    @Override
     public ObjectStat stat(String key) {
-        Path target = root.resolve(key).normalize();
-        if (!target.startsWith(root) || !Files.isRegularFile(target)) {
+        Path target = resolve(key);
+        if (!Files.isRegularFile(target)) {
             return new ObjectStat(false, 0, null);
         }
         try {
@@ -52,6 +62,14 @@ public class FilesystemObjectStorage implements ObjectStorage {
         } catch (IOException e) {
             return new ObjectStat(false, 0, null);
         }
+    }
+
+    private Path resolve(String key) {
+        Path target = root.resolve(key).normalize();
+        if (!target.startsWith(root)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid object key");
+        }
+        return target;
     }
 
     private static Path metaPath(Path file) {

@@ -39,6 +39,15 @@ function initials(name: string) {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 }
 
+function messagePreview(message: MessageResponse) {
+  if (message.body?.trim()) return message.body
+  if (message.attachment) return `Attachment: ${message.attachment.fileName}`
+  return ''
+}
+
+const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024
+const ATTACHMENT_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'])
+
 function roleLabel(role: Role) {
   if (role === 'LAWYER') return 'Lawyer'
   if (role === 'PSYCHIATRIST') return 'Psychiatrist'
@@ -60,6 +69,8 @@ function ChatScreen() {
   const [loadingMessages, setLoadingMessages] = useState(false)
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
+  const [attachment, setAttachment] = useState<File | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [bookingId, setBookingId] = useState<string | null>(null)
   const [showSchedule, setShowSchedule] = useState(false)
 
@@ -145,7 +156,7 @@ function ChatScreen() {
       }
       setThreads((current) =>
         current?.map((thread) =>
-          thread.id === incoming.threadId ? { ...thread, lastMessagePreview: incoming.body } : thread,
+          thread.id === incoming.threadId ? { ...thread, lastMessagePreview: messagePreview(incoming) } : thread,
         ) ?? current,
       )
     },
@@ -154,16 +165,37 @@ function ChatScreen() {
 
   useRealtimeSocket('/ws/chat', Boolean(user), onSocket)
 
+  const chooseAttachment = (file: File | null) => {
+    if (!file) {
+      setAttachment(null)
+      return
+    }
+    if (!ATTACHMENT_TYPES.has(file.type)) {
+      setConversationError('Attach an image or a PDF.')
+      return
+    }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+      setConversationError('Attachment must be 5 MB or smaller.')
+      return
+    }
+    setConversationError(null)
+    setAttachment(file)
+  }
+
   const submitMessage = async () => {
-    if (!id || !draft.trim() || sending) return
+    if (!id || sending || (!draft.trim() && !attachment)) return
     setSending(true)
     setConversationError(null)
     try {
-      const saved = await messagingService.send(id, draft.trim())
+      const saved = await messagingService.send(id, draft.trim(), attachment ?? undefined)
       setMessages((current) => (current.some((item) => item.id === saved.id) ? current : [...current, saved]))
       setDraft('')
+      setAttachment(null)
+      if (fileInputRef.current) fileInputRef.current.value = ''
       setThreads((current) =>
-        current?.map((thread) => (thread.id === id ? { ...thread, lastMessagePreview: saved.body } : thread)) ?? current,
+        current?.map((thread) =>
+          thread.id === id ? { ...thread, lastMessagePreview: messagePreview(saved) } : thread,
+        ) ?? current,
       )
     } catch (err: unknown) {
       setConversationError(formatApiError(err))
@@ -424,7 +456,10 @@ function ChatScreen() {
                             : 'rounded-bl-sm border border-parchment-border bg-surface-container-lowest text-on-surface'
                         }`}
                       >
-                        <p className="whitespace-pre-wrap leading-relaxed">{message.body}</p>
+                        {message.body?.trim() ? (
+                          <p className="whitespace-pre-wrap leading-relaxed">{message.body}</p>
+                        ) : null}
+                        {message.attachment ? <MessageFile message={message} mine={mine} /> : null}
                         <p
                           className={`mt-1 text-right text-[11px] tabular-nums ${
                             mine ? 'text-inverse-on-surface/65' : 'text-on-surface-variant/80'
@@ -440,29 +475,141 @@ function ChatScreen() {
             </div>
 
             <form
-              className="flex items-end gap-3 border-t border-outline-variant/70 bg-surface-container-lowest/90 px-4 py-3.5 lg:px-8 lg:py-4"
+              className="border-t border-outline-variant/70 bg-surface-container-lowest/90 px-4 py-3.5 lg:px-8 lg:py-4"
               onSubmit={sendMessage}
             >
-              <label className="sr-only" htmlFor="message-body">
-                Message
-              </label>
-              <textarea
-                id="message-body"
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                onKeyDown={handleDraftKeyDown}
-                rows={1}
-                maxLength={4000}
-                placeholder="Write a message"
-                className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-outline-variant bg-surface px-4 py-2.5 text-sm leading-relaxed text-on-surface placeholder:text-outline focus:border-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/40"
-              />
-              <Button type="submit" disabled={sending || !draft.trim()} className="h-11 rounded-2xl px-5">
-                {sending ? 'Sending…' : 'Send'}
-              </Button>
+              {attachment ? (
+                <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface">
+                  <span className="truncate">
+                    {attachment.name} · {formatFileSize(attachment.size)}
+                  </span>
+                  <button
+                    type="button"
+                    className="shrink-0 text-xs text-on-surface-variant underline"
+                    onClick={() => chooseAttachment(null)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : null}
+              <div className="flex items-end gap-3">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/gif,image/webp,application/pdf"
+                  className="sr-only"
+                  onChange={(event) => chooseAttachment(event.target.files?.[0] ?? null)}
+                />
+                <button
+                  type="button"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-outline-variant text-on-surface hover:border-on-surface"
+                  aria-label="Attach an image or PDF"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <PaperclipIcon />
+                </button>
+                <label className="sr-only" htmlFor="message-body">
+                  Message
+                </label>
+                <textarea
+                  id="message-body"
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  onKeyDown={handleDraftKeyDown}
+                  rows={1}
+                  maxLength={4000}
+                  placeholder="Write a message"
+                  className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-outline-variant bg-surface px-4 py-2.5 text-sm leading-relaxed text-on-surface placeholder:text-outline focus:border-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/40"
+                />
+                <Button
+                  type="submit"
+                  disabled={sending || (!draft.trim() && !attachment)}
+                  className="h-11 rounded-2xl px-5"
+                >
+                  {sending ? 'Sending…' : 'Send'}
+                </Button>
+              </div>
             </form>
           </>
         )}
       </section>
+    </div>
+  )
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function PaperclipIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M8.5 12.5l6.2-6.2a3 3 0 1 1 4.2 4.2l-7.8 7.8a4.5 4.5 0 0 1-6.4-6.4l7.1-7.1"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function MessageFile({ message, mine }: { message: MessageResponse; mine: boolean }) {
+  const attachment = message.attachment
+  const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const image = attachment?.contentType.startsWith('image/') ?? false
+
+  useEffect(() => {
+    if (!attachment || !image) return
+    let objectUrl: string | null = null
+    let cancelled = false
+    messagingService
+      .attachmentBlob(message.threadId, message.id)
+      .then((blob) => {
+        if (cancelled) return
+        objectUrl = URL.createObjectURL(blob)
+        setImageUrl(objectUrl)
+      })
+      .catch(() => {
+        if (!cancelled) setImageUrl(null)
+      })
+    return () => {
+      cancelled = true
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [attachment, image, message.id, message.threadId])
+
+  if (!attachment) return null
+
+  const download = async () => {
+    const blob = await messagingService.attachmentBlob(message.threadId, message.id)
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = attachment.fileName
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <div className={message.body?.trim() ? 'mt-2' : ''}>
+      {image && imageUrl ? (
+        <button type="button" onClick={() => void download()} className="block overflow-hidden rounded-lg">
+          <img src={imageUrl} alt={attachment.fileName} className="max-h-56 max-w-full object-contain" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => void download()}
+          className={`block max-w-full truncate text-left text-sm underline ${
+            mine ? 'text-inverse-on-surface' : 'text-on-surface'
+          }`}
+        >
+          {attachment.fileName} · {formatFileSize(attachment.sizeBytes)}
+        </button>
+      )}
     </div>
   )
 }

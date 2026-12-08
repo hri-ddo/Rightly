@@ -32,7 +32,10 @@ public class SecurityConfig {
                                 "/api/auth/otp/request",
                                 "/api/auth/otp/verify",
                                 "/api/directory",
-                                "/api/dashboard/summary")
+                                "/api/dashboard/summary",
+                                "/api/news",
+                                "/api/weather",
+                                "/api/calendar/google/callback")
                         .permitAll()
                         .anyRequest()
                         .authenticated())

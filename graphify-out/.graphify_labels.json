@@ -45,7 +45,6 @@
   "43": "DashboardService.java",
   "44": "ProfileService.java",
   "45": "SchedulingServiceTest.java",
-  "46": "MeetingRepository",
   "47": "AppRouter.tsx",
   "48": "3. Feature-by-Feature Data Flow",
   "49": ".requestOtp",
@@ -63,10 +62,13 @@
   "61": "SchedulingServiceTest.java",
   "62": "JwtAuthenticationFilter.java",
   "63": "AuthServiceTest.java",
-  "64": "JpaRepository",
-  "65": ".toThreadResponse",
+  "65": "MeetingRepository",
   "66": "SecurityConfig.java",
   "67": "Q: Redesign ChatView with WhatsApp/Messenger breathing room",
+  "68": ".requireUserId",
   "70": "Q: create lawyer and customer test accounts with login credentials",
-  "71": "Q: Complete Sprint 2 messaging scheduling and WebRTC"
+  "71": "Q: Complete Sprint 2 messaging scheduling and WebRTC",
+  "72": "DirectoryView.tsx",
+  "73": "CookieUtils",
+  "74": ".toThreadResponse"
 }

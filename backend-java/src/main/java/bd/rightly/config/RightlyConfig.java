@@ -9,7 +9,9 @@ import org.springframework.context.annotation.Configuration;
         RightlyOtpProperties.class,
         RightlyCorsProperties.class,
         RightlyMinioProperties.class,
-        RightlyStorageProperties.class
+        RightlyStorageProperties.class,
+        RightlyNewsProperties.class,
+        RightlyGoogleProperties.class
 })
 public class RightlyConfig {
 }

@@ -47,18 +47,21 @@ public class SchedulingService {
     private final ProfessionalProfileRepository profileRepository;
     private final UserRepository userRepository;
     private final NotificationGateway notificationGateway;
+    private final AppNotificationService appNotifications;
 
     public SchedulingService(
             AvailabilitySlotRepository slotRepository,
             MeetingRepository meetingRepository,
             ProfessionalProfileRepository profileRepository,
             UserRepository userRepository,
-            NotificationGateway notificationGateway) {
+            NotificationGateway notificationGateway,
+            AppNotificationService appNotifications) {
         this.slotRepository = slotRepository;
         this.meetingRepository = meetingRepository;
         this.profileRepository = profileRepository;
         this.userRepository = userRepository;
         this.notificationGateway = notificationGateway;
+        this.appNotifications = appNotifications;
     }
 
     @Transactional
@@ -144,7 +147,14 @@ public class SchedulingService {
         meeting.setStatus(MeetingStatus.REQUESTED);
         meeting.setReminderSent(false);
         meeting.setCreatedAt(Instant.now());
-        return toMeetingResponse(meetingRepository.save(meeting));
+        Meeting saved = meetingRepository.save(meeting);
+        User professional = slot.getProfessional().getUser();
+        appNotifications.recordForPair(
+                professional.getId(),
+                requesterId,
+                requester.getFullName(),
+                "Requested an hour with you");
+        return toMeetingResponse(saved);
     }
 
     @Transactional
@@ -157,6 +167,12 @@ public class SchedulingService {
             throw new ApiException(HttpStatus.CONFLICT, "This request is no longer waiting");
         }
         meeting.accept(roomCode());
+        User professional = meeting.getProfessional().getUser();
+        appNotifications.recordForPair(
+                meeting.getRequester().getId(),
+                professional.getId(),
+                professional.getFullName(),
+                "Accepted your meeting");
         return toMeetingResponse(meeting);
     }
 
@@ -175,6 +191,13 @@ public class SchedulingService {
         if (meeting.getSlot() != null) {
             meeting.getSlot().release();
         }
+        User actor = professional ? meeting.getProfessional().getUser() : meeting.getRequester();
+        User other = professional ? meeting.getRequester() : meeting.getProfessional().getUser();
+        appNotifications.recordForPair(
+                other.getId(),
+                actor.getId(),
+                actor.getFullName(),
+                professional ? "Declined your meeting" : "Cancelled the meeting request");
         return toMeetingResponse(meeting);
     }
 

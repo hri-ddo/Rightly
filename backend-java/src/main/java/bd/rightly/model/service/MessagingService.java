@@ -1,6 +1,7 @@
 package bd.rightly.model.service;
 
 import bd.rightly.constant.RedisKeys;
+import bd.rightly.controller.dto.AttachmentResponse;
 import bd.rightly.controller.dto.MessageResponse;
 import bd.rightly.controller.dto.ThreadResponse;
 import bd.rightly.middleware.ApiException;
@@ -14,10 +15,14 @@ import bd.rightly.model.repository.ThreadRepository;
 import bd.rightly.model.repository.UserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -26,9 +31,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class MessagingService {
+
+    private static final long MAX_ATTACHMENT_BYTES = 5L * 1024 * 1024;
+    private static final Set<String> ALLOWED_TYPES = Set.of(
+            "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf");
 
     private final ThreadRepository threadRepository;
     private final MessageRepository messageRepository;
@@ -39,6 +49,8 @@ public class MessagingService {
     private final WebPushGateway webPushGateway;
     private final MessagePush messagePush;
     private final ObjectMapper objectMapper;
+    private final ObjectStorage objectStorage;
+    private final AppNotificationService appNotifications;
 
     public MessagingService(
             ThreadRepository threadRepository,
@@ -49,7 +61,9 @@ public class MessagingService {
             NotificationGateway notificationGateway,
             WebPushGateway webPushGateway,
             MessagePush messagePush,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            ObjectStorage objectStorage,
+            AppNotificationService appNotifications) {
         this.threadRepository = threadRepository;
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
@@ -59,6 +73,8 @@ public class MessagingService {
         this.webPushGateway = webPushGateway;
         this.messagePush = messagePush;
         this.objectMapper = objectMapper;
+        this.objectStorage = objectStorage;
+        this.appNotifications = appNotifications;
     }
 
     @Transactional
@@ -109,29 +125,64 @@ public class MessagingService {
 
     @Transactional
     public MessageResponse send(UUID senderId, UUID threadId, String body) {
+        return send(senderId, threadId, body, null);
+    }
+
+    @Transactional
+    public MessageResponse send(UUID senderId, UUID threadId, String body, MultipartFile file) {
         String trimmed = body == null ? "" : body.trim();
-        if (trimmed.isEmpty()) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Write a message before sending");
+        boolean hasFile = file != null && !file.isEmpty();
+        if (trimmed.isEmpty() && !hasFile) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Write a message or attach a file");
         }
         if (trimmed.length() > 4000) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Message is too long");
         }
+        if (hasFile) {
+            validateAttachment(file);
+        }
         User sender = requireVerified(senderId);
         Thread thread = requireParticipant(senderId, threadId);
         Message message = thread.addMessage(sender, trimmed);
+        if (hasFile) {
+            storeAttachment(message, file);
+        }
         Message saved = messageRepository.save(message);
-        MessageResponse response = toMessageResponse(saved);
         User recipient = thread.otherParticipant(senderId);
+        String preview = trimmed.isEmpty() ? "Sent an attachment" : trimmed;
+        appNotifications.record(recipient.getId(), sender.getFullName(), preview, "/threads/" + thread.getId());
+        MessageResponse response = toMessageResponse(saved);
         boolean recipientOnline = isPresent(recipient.getId());
+        String notice = trimmed.isEmpty() ? "Sent an attachment" : trimmed;
         afterCommit(() -> {
             pushMessage(senderId, response);
             if (recipientOnline) {
                 pushMessage(recipient.getId(), response);
             } else {
-                notifyOffline(recipient, trimmed);
+                notifyOffline(recipient, notice);
             }
         });
         return response;
+    }
+
+    @Transactional(readOnly = true)
+    public AttachmentFile openAttachment(UUID userId, UUID threadId, UUID messageId) {
+        requireParticipant(userId, threadId);
+        Message message = messageRepository
+                .findById(messageId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Message not found"));
+        if (message.getThread() == null || !threadId.equals(message.getThread().getId())) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Message not found");
+        }
+        if (message.getAttachmentKey() == null) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "This message has no attachment");
+        }
+        InputStream stream = objectStorage.get(message.getAttachmentKey());
+        return new AttachmentFile(
+                stream,
+                message.getAttachmentName(),
+                message.getAttachmentContentType(),
+                message.getAttachmentSizeBytes() == null ? -1 : message.getAttachmentSizeBytes());
     }
 
     public void heartbeat(UUID userId) {
@@ -189,20 +240,84 @@ public class MessagingService {
     }
 
     private MessageResponse toMessageResponse(Message message) {
+        AttachmentResponse attachment = null;
+        if (message.getAttachmentKey() != null) {
+            attachment = new AttachmentResponse(
+                    message.getAttachmentName(),
+                    message.getAttachmentContentType(),
+                    message.getAttachmentSizeBytes() == null ? 0 : message.getAttachmentSizeBytes());
+        }
         return new MessageResponse(
                 message.getId(),
                 message.getThread().getId(),
                 message.getSender().getId(),
                 message.getBody(),
-                message.getSentAt());
+                message.getSentAt(),
+                attachment);
     }
+
+    private void validateAttachment(MultipartFile file) {
+        if (file.getSize() > MAX_ATTACHMENT_BYTES) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Attachment must be 5 MB or smaller");
+        }
+        String contentType = normalizeType(file.getContentType());
+        if (!ALLOWED_TYPES.contains(contentType)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Attach an image or a PDF");
+        }
+    }
+
+    private void storeAttachment(Message message, MultipartFile file) {
+        String contentType = normalizeType(file.getContentType());
+        String key = "messages/" + UUID.randomUUID();
+        try (InputStream stream = file.getInputStream()) {
+            objectStorage.put(key, stream, file.getSize(), contentType);
+        } catch (ApiException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Could not store the attachment");
+        }
+        message.setAttachmentKey(key);
+        message.setAttachmentName(safeFileName(file.getOriginalFilename()));
+        message.setAttachmentContentType(contentType);
+        message.setAttachmentSizeBytes(file.getSize());
+    }
+
+    private static String normalizeType(String contentType) {
+        if (contentType == null || contentType.isBlank()) {
+            return "";
+        }
+        return contentType.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static String safeFileName(String original) {
+        if (original == null || original.isBlank()) {
+            return "attachment";
+        }
+        String name = Path.of(original).getFileName().toString().replaceAll("[\\r\\n\"]", "");
+        if (name.isBlank() || ".".equals(name) || "..".equals(name)) {
+            return "attachment";
+        }
+        return name.length() > 255 ? name.substring(name.length() - 255) : name;
+    }
+
+    private static String previewText(Message message) {
+        if (message.getBody() != null && !message.getBody().isBlank()) {
+            return message.getBody();
+        }
+        if (message.getAttachmentName() != null) {
+            return "Attachment: " + message.getAttachmentName();
+        }
+        return null;
+    }
+
+    public record AttachmentFile(InputStream stream, String fileName, String contentType, long sizeBytes) {}
 
     private ThreadResponse toThreadResponse(Thread thread, UUID viewerId) {
         User other = thread.otherParticipant(viewerId);
         ProfessionalProfile profile = profileRepository.findByUserId(other.getId()).orElse(null);
         String preview = messageRepository
                 .findFirstByThread_IdOrderBySentAtDesc(thread.getId())
-                .map(Message::getBody)
+                .map(MessagingService::previewText)
                 .orElse(null);
         return new ThreadResponse(
                 thread.getId(),

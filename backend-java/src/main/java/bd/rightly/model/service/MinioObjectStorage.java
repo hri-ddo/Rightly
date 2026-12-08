@@ -2,6 +2,7 @@ package bd.rightly.model.service;
 
 import bd.rightly.config.RightlyMinioProperties;
 import bd.rightly.middleware.ApiException;
+import io.minio.GetObjectArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
 import io.minio.StatObjectArgs;
@@ -33,6 +34,18 @@ public class MinioObjectStorage implements ObjectStorage {
                     .build());
         } catch (Exception e) {
             throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to upload file");
+        }
+    }
+
+    @Override
+    public InputStream get(String key) {
+        try {
+            return minioClient.getObject(GetObjectArgs.builder()
+                    .bucket(properties.bucket())
+                    .object(key)
+                    .build());
+        } catch (Exception e) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "File not found");
         }
     }
 

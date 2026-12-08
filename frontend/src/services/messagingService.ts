@@ -17,8 +17,22 @@ export const messagingService = {
     return data
   },
 
-  async send(threadId: string, body: string): Promise<MessageResponse> {
+  async send(threadId: string, body: string, file?: File): Promise<MessageResponse> {
+    if (file) {
+      const form = new FormData()
+      if (body.trim()) form.append('body', body.trim())
+      form.append('file', file)
+      const { data } = await apiClient.post<MessageResponse>(`/threads/${threadId}/messages`, form)
+      return data
+    }
     const { data } = await apiClient.post<MessageResponse>(`/threads/${threadId}/messages`, { body })
+    return data
+  },
+
+  async attachmentBlob(threadId: string, messageId: string): Promise<Blob> {
+    const { data } = await apiClient.get<Blob>(`/threads/${threadId}/messages/${messageId}/attachment`, {
+      responseType: 'blob',
+    })
     return data
   },
 }

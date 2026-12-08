@@ -1,5 +1,7 @@
+import { useEffect, useId, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { NotificationBell } from './NotificationBell'
 import { ButtonLink } from './ui/Button'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -8,6 +10,14 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
       ? 'border-primary-container text-inverse-on-surface font-semibold'
       : 'border-transparent text-inverse-on-surface/75 hover:text-inverse-on-surface'
   }`
+
+function initials(name: string) {
+  const cleaned = name.replace(/^(Adv\.|Dr\.)\s+/i, '').trim()
+  const parts = cleaned.split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+}
 
 export function SiteHeader() {
   const { user, loading, logout } = useAuth()
@@ -33,38 +43,22 @@ export function SiteHeader() {
           <NavLink to="/" className={linkClass} end>
             Home
           </NavLink>
-          <NavLink to="/directory?role=LAWYER" className={linkClass}>
-            Find a Lawyer
+          <NavLink to="/directory" className={linkClass}>
+            Find support
           </NavLink>
-          <NavLink to="/directory?role=PSYCHIATRIST" className={linkClass}>
-            Find a Psychiatrist
-          </NavLink>
-          <NavLink to="/dashboard" className={linkClass}>
-            Dashboard
-          </NavLink>
-          {user ? (
-            <NavLink to="/threads" className={linkClass}>
-              Messages
-            </NavLink>
-          ) : null}
         </nav>
 
         <div className="flex items-center gap-3">
           {loading ? (
-            <span className="hidden h-8 w-28 animate-pulse rounded-default bg-inverse-on-surface/10 sm:inline-block" aria-hidden />
+            <span className="h-9 w-9 animate-pulse rounded-full bg-inverse-on-surface/10" aria-hidden />
           ) : user ? (
             <>
-              <span className="hidden max-w-[8rem] truncate text-sm text-inverse-on-surface/80 sm:inline">
-                {user.fullName}
-              </span>
-              <LinkButtonToDashboard />
-              <button
-                type="button"
-                onClick={() => void onLogout()}
-                className="text-sm text-inverse-on-surface/80 hover:text-primary-container"
-              >
-                Log out
-              </button>
+              <NotificationBell />
+              <ProfileMenu
+                name={user.fullName}
+                showProfileEdit={user.role === 'LAWYER' || user.role === 'PSYCHIATRIST'}
+                onLogout={() => void onLogout()}
+              />
             </>
           ) : (
             <>
@@ -83,13 +77,92 @@ export function SiteHeader() {
   )
 }
 
-function LinkButtonToDashboard() {
+function ProfileMenu({
+  name,
+  showProfileEdit,
+  onLogout,
+}: {
+  name: string
+  showProfileEdit: boolean
+  onLogout: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const menuId = useId()
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const itemClass = ({ isActive }: { isActive: boolean }) =>
+    `block px-3 py-2 text-sm ${
+      isActive ? 'bg-surface-container text-ink font-semibold' : 'text-on-surface hover:bg-surface-container'
+    }`
+
   return (
-    <NavLink
-      to="/dashboard"
-      className="hidden rounded-default border border-inverse-on-surface/30 px-3 py-1.5 text-sm font-semibold text-inverse-on-surface transition-colors hover:border-primary-container hover:text-primary-container sm:inline-flex"
-    >
-      Dashboard
-    </NavLink>
+    <div className="relative" ref={rootRef}>
+      <button
+        type="button"
+        className="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 text-sm text-inverse-on-surface hover:bg-inverse-on-surface/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-xs font-semibold text-on-primary-container">
+          {initials(name)}
+        </span>
+        <span className="hidden max-w-[9rem] truncate sm:inline">{name}</span>
+      </button>
+      {open ? (
+        <div
+          id={menuId}
+          role="menu"
+          className="absolute right-0 z-50 mt-2 w-52 overflow-hidden rounded-xl border border-outline-variant bg-surface py-1 text-on-surface shadow-lg"
+        >
+          <p className="truncate px-3 py-2 text-xs text-on-surface-variant">{name}</p>
+          <NavLink to="/" end className={`${itemClass({ isActive: false })} lg:hidden`} role="menuitem" onClick={() => setOpen(false)}>
+            Home
+          </NavLink>
+          <NavLink to="/directory" className={({ isActive }) => `${itemClass({ isActive })} lg:hidden`} role="menuitem" onClick={() => setOpen(false)}>
+            Find support
+          </NavLink>
+          <NavLink to="/dashboard" className={itemClass} role="menuitem" onClick={() => setOpen(false)}>
+            Dashboard
+          </NavLink>
+          <NavLink to="/threads" className={itemClass} role="menuitem" onClick={() => setOpen(false)}>
+            Messages
+          </NavLink>
+          {showProfileEdit ? (
+            <NavLink to="/profile/edit" className={itemClass} role="menuitem" onClick={() => setOpen(false)}>
+              Edit profile
+            </NavLink>
+          ) : null}
+          <button
+            type="button"
+            role="menuitem"
+            className="block w-full border-t border-outline-variant px-3 py-2 text-left text-sm text-error hover:bg-surface-container"
+            onClick={() => {
+              setOpen(false)
+              onLogout()
+            }}
+          >
+            Log out
+          </button>
+        </div>
+      ) : null}
+    </div>
   )
 }
