@@ -8,7 +8,10 @@ import { DirectoryView } from '../views/DirectoryView'
 import { EmergencyView } from '../views/EmergencyView'
 import { HomeView } from '../views/HomeView'
 import { OtpVerificationView } from '../views/OtpVerificationView'
-import { PlaceholderView } from '../views/PlaceholderView'
+import { AssistantView } from '../views/AssistantView'
+import { CommunityView } from '../views/CommunityView'
+import { EvidenceVaultView } from '../views/EvidenceVaultView'
+import { SosView } from '../views/SosView'
 import { ProfileEditView } from '../views/ProfileEditView'
 import { VerifyView } from '../views/VerifyView'
 
@@ -26,13 +29,10 @@ export function AppRouter() {
           <Route path="dashboard" element={<DashboardView />} />
           <Route path="profile/edit" element={<ProfileEditView />} />
           <Route path="emergency" element={<EmergencyView />} />
-          <Route
-            path="assistant"
-            element={<PlaceholderView title="AI legal assistant" sprint="Sprint 4" />}
-          />
-          <Route path="community" element={<PlaceholderView title="Community" sprint="Sprint 3" />} />
-          <Route path="sos" element={<PlaceholderView title="SOS alerts" sprint="Sprint 3" />} />
-          <Route path="vault" element={<PlaceholderView title="Evidence vault" sprint="Sprint 3" />} />
+          <Route path="assistant" element={<AssistantView />} />
+          <Route path="community" element={<CommunityView />} />
+          <Route path="sos" element={<SosView />} />
+          <Route path="vault" element={<EvidenceVaultView />} />
           <Route path="threads" element={<ChatView />} />
           <Route path="threads/:id" element={<ChatView />} />
           <Route path="call/:meetingId" element={<CallView />} />

@@ -169,6 +169,123 @@ export interface AvailabilitySlotResponse {
   booked: boolean
 }
 
+export interface CommunityCommentResponse {
+  id: string
+  aliasName: string
+  body: string
+  createdAt: string
+}
+
+export interface CommunityPostResponse {
+  id: string
+  title: string
+  body: string
+  aliasName: string
+  createdAt: string
+  comments: CommunityCommentResponse[]
+}
+
+export interface CreateCommunityPostRequest {
+  title: string
+  body: string
+}
+
+export interface CreateCommunityCommentRequest {
+  body: string
+}
+
+export interface ReportCommunityPostRequest {
+  reason: string
+}
+
+export interface TrustedContactResponse {
+  id: string
+  name: string
+  phone: string
+}
+
+export interface CreateTrustedContactRequest {
+  name: string
+  phone: string
+}
+
+export interface SosAlertRequest {
+  latitude?: number | null
+  longitude?: number | null
+  typedAddress?: string | null
+}
+
+export interface EvidenceItemResponse {
+  id: string
+  fileName: string
+  sizeBytes: number
+  sha256: string
+  clientTimestamp: string
+  createdAt: string
+}
+
+export interface InitEvidenceUploadRequest {
+  fileName: string
+  sizeBytes: number
+  sha256: string
+  clientTimestamp: string
+  partCount: number
+}
+
+export interface EvidenceUploadPartResponse {
+  partNumber: number
+  uploadUrl: string
+  presignedUrl: string | null
+}
+
+export interface InitEvidenceUploadResponse {
+  uploadId: string
+  parts: EvidenceUploadPartResponse[]
+}
+
+export type AiSenderType = 'USER' | 'ASSISTANT' | 'SYSTEM'
+
+export interface AiCitation {
+  act_name: string
+  section_number: string
+  source_url: string | null
+  excerpt: string
+}
+
+export interface AiRecommendedProfessional {
+  id: string
+  user_id: string
+  display_name: string
+  role: Role
+  district: string
+  specialty: string
+  fee_bdt: number
+  languages: string
+}
+
+export interface AiMessageResponse {
+  id: string
+  senderType: AiSenderType
+  content: string
+  citationsJson: string | null
+  createdAt: string
+}
+
+export interface AiConversationResponse {
+  id: string
+  distressFlagged: boolean
+  createdAt: string
+  preview: string | null
+}
+
+export interface AiConversationDetailResponse {
+  id: string
+  distressFlagged: boolean
+  createdAt: string
+  messages: AiMessageResponse[]
+  recommendedProfessionals: ProfessionalProfileResponse[]
+}
+
 export interface MeetingResponse {
   id: string
   slotId: string | null

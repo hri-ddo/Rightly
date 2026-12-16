@@ -70,8 +70,8 @@
     "semantic_hash": "48105eb607bf47aff7f0a356d22f6962"
   },
   "backend-java/src/main/java/bd/rightly/constant/RedisKeys.java": {
-    "mtime": 1796747674.852131,
-    "ast_hash": "b00d26e09543146d1a0cf21b0995df05",
+    "mtime": 1797401186.4900148,
+    "ast_hash": "c7c0bf4c079798c7af686c6e89db4d8c",
     "semantic_hash": ""
   },
   "backend-java/src/main/java/bd/rightly/controller/AuthController.java": {
@@ -400,8 +400,8 @@
     "semantic_hash": ""
   },
   "frontend/src/routes/AppRouter.tsx": {
-    "mtime": 1796734822.6063225,
-    "ast_hash": "01779c0f000c277e0756fd35533db17f",
+    "mtime": 1797402994.0875647,
+    "ast_hash": "03943988c0910694be0431b6850be72c",
     "semantic_hash": ""
   },
   "frontend/src/services/apiClient.ts": {
@@ -435,8 +435,8 @@
     "semantic_hash": ""
   },
   "frontend/src/types/api.ts": {
-    "mtime": 1796748181.165956,
-    "ast_hash": "a15529a9e72d83634a4cce95c185082c",
+    "mtime": 1797402972.2002058,
+    "ast_hash": "cd1f42ecc0a17983fffed6b662233ff9",
     "semantic_hash": ""
   },
   "frontend/src/utils/cookies.ts": {
@@ -535,13 +535,13 @@
     "semantic_hash": ""
   },
   "backend-java/src/main/resources/application.yml": {
-    "mtime": 1796747674.9938765,
-    "ast_hash": "ad72fb5cc977c2061645bc57881255b3",
+    "mtime": 1797309155.5776532,
+    "ast_hash": "83c6e75025c249ababc4171d59750b47",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1795008505.0967784,
-    "ast_hash": "f888f9e0321241998fbc1b4d3c72cc91",
+    "mtime": 1797403010.9060128,
+    "ast_hash": "e7b9fa64e6c512c193affd8e92da4d8a",
     "semantic_hash": ""
   },
   "frontend/DESIGN.md": {
@@ -670,8 +670,8 @@
     "semantic_hash": ""
   },
   "backend-ai/app/main.py": {
-    "mtime": 1795017761.0436287,
-    "ast_hash": "d7c7b5ff0945c98f79a8b30a8ea34102",
+    "mtime": 1797402904.5159311,
+    "ast_hash": "e377158f699ec0235d22312c5128b059",
     "semantic_hash": ""
   },
   "backend-java/src/main/java/bd/rightly/config/RightlyStorageProperties.java": {
@@ -900,8 +900,8 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1795017755.3628824,
-    "ast_hash": "56bf45dcbeffb6a97a1dadb91fe3fae6",
+    "mtime": 1797402717.1788888,
+    "ast_hash": "9afb53a12a46559eaf50a60619b148b0",
     "semantic_hash": ""
   },
   "rightly_dev/__init__.py": {
@@ -1162,6 +1162,386 @@
   "graphify-out/memory/query_20261208_164054_add_a_home_sidebar_with_open_meteo_weather_and_goo.md": {
     "mtime": 1796748054.5583937,
     "ast_hash": "7d263ca6be2423e83d435357a7de43fd",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/constant/CommunityKeywords.java": {
+    "mtime": 1797401125.8090463,
+    "ast_hash": "b06b3f9afa67ef1704307eb60b8255ea",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/CommunityController.java": {
+    "mtime": 1797401232.3922782,
+    "ast_hash": "aeabad09cc80be97ec9e31af7bf4265d",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/EvidenceController.java": {
+    "mtime": 1797401252.1504397,
+    "ast_hash": "c67b1a6105a0e05da518d04d02cf6de0",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/SosController.java": {
+    "mtime": 1797401232.39227,
+    "ast_hash": "c37950debf7288a1320dc47effcf1bb7",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/CommunityCommentResponse.java": {
+    "mtime": 1797401149.678992,
+    "ast_hash": "859a5a68a95ae509835d0d51e1e4c0b2",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/CommunityPostResponse.java": {
+    "mtime": 1797401149.658383,
+    "ast_hash": "5d9a0342d8d9068d15775062f81e3fe8",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/CreateCommunityCommentRequest.java": {
+    "mtime": 1797401149.9111135,
+    "ast_hash": "4d9ffdf7bfd72422bf8cc78d06115aa2",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/CreateCommunityPostRequest.java": {
+    "mtime": 1797401149.8970604,
+    "ast_hash": "ed8da525298e700ad2a66dd124dbed41",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/CreateTrustedContactRequest.java": {
+    "mtime": 1797401149.89712,
+    "ast_hash": "a09831e5bf5f34512d5cfccda4ce8326",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/EvidenceItemResponse.java": {
+    "mtime": 1797401149.8971279,
+    "ast_hash": "0e8ce036a256ef898d6f1f7677205d0c",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/EvidenceUploadPartResponse.java": {
+    "mtime": 1797401232.3876376,
+    "ast_hash": "10bf6c4a08dbdd833f02e74fdfb0b52a",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/InitEvidenceUploadRequest.java": {
+    "mtime": 1797401149.9020185,
+    "ast_hash": "a3bb773d48674d4c11cbb1592ca84bca",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/InitEvidenceUploadResponse.java": {
+    "mtime": 1797401149.9151118,
+    "ast_hash": "fbdd3fddcc80f121a697bd0bda820c32",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/ReportCommunityPostRequest.java": {
+    "mtime": 1797401149.8971627,
+    "ast_hash": "782ddb575493f58ee15462fc97f08b68",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/SosAlertRequest.java": {
+    "mtime": 1797401149.8971696,
+    "ast_hash": "02ffc611ff4af285d9aa1e30ecee6fff",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/TrustedContactResponse.java": {
+    "mtime": 1797401149.897015,
+    "ast_hash": "fbf79da7cbc53a7e7be69c57401fdd27",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/CommunityAlias.java": {
+    "mtime": 1797401125.8090932,
+    "ast_hash": "3815bc72049ff95a05c6fb288c9a35ae",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/CommunityComment.java": {
+    "mtime": 1797401125.8090947,
+    "ast_hash": "aec394e4740ca78e03b0bdcb96f8a937",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/CommunityPost.java": {
+    "mtime": 1797401125.8091233,
+    "ast_hash": "ab640397a4e6bce904188b1456a50559",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/ContentReport.java": {
+    "mtime": 1797401125.8091054,
+    "ast_hash": "7c09cb7108d26a07c025936d3739f94f",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/EvidenceItem.java": {
+    "mtime": 1797401125.809044,
+    "ast_hash": "312abec7467838c2e68b2427ea974de4",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/SosAlert.java": {
+    "mtime": 1797401125.8092034,
+    "ast_hash": "5cb2e1bc5d1be6d7c8e928282b0fa6a0",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/TrustedContact.java": {
+    "mtime": 1797401125.809043,
+    "ast_hash": "fa29261943166cacec9cbad22853714d",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/CommunityAliasRepository.java": {
+    "mtime": 1797401137.163507,
+    "ast_hash": "7dcd7ab949616d12e91b9d74f7564b0a",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/CommunityCommentRepository.java": {
+    "mtime": 1797401137.1634784,
+    "ast_hash": "7c4827cdc26ffef0a2c3f704acb51fc0",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/CommunityPostRepository.java": {
+    "mtime": 1797401137.1635115,
+    "ast_hash": "d978edac2ed3d07326091e9a5cbb2551",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/ContentReportRepository.java": {
+    "mtime": 1797401137.1655743,
+    "ast_hash": "2b95e4bd50f12b48247e0d76e7ed4f48",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/EvidenceItemRepository.java": {
+    "mtime": 1797401137.1655784,
+    "ast_hash": "1b1c2d432c6245888a136099ff013c3b",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/SosAlertRepository.java": {
+    "mtime": 1797401137.1633925,
+    "ast_hash": "65bab4b90a9ce993f9ede3e02974b515",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/TrustedContactRepository.java": {
+    "mtime": 1797401137.1636212,
+    "ast_hash": "a9eedbc292a266be4a5609b91dd0d1ee",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/service/CommunityService.java": {
+    "mtime": 1797401185.99276,
+    "ast_hash": "6858ab4a54a7ceef2fa488710aae8830",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/service/EvidencePresignService.java": {
+    "mtime": 1797401213.7786062,
+    "ast_hash": "cf3920a17d7eea80457ab3c0ec7afdb4",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/service/EvidenceService.java": {
+    "mtime": 1797401263.5535948,
+    "ast_hash": "0af754938bdacff5f96eca38876d2614",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/service/SosService.java": {
+    "mtime": 1797401185.992806,
+    "ast_hash": "2fde5404ccdbad4e0f3f15896ce12f0e",
+    "semantic_hash": ""
+  },
+  "backend-java/src/test/java/bd/rightly/model/service/CommunityServiceTest.java": {
+    "mtime": 1797401252.1456294,
+    "ast_hash": "c98888df9ffcbcae9d2eeb15fa8e4f65",
+    "semantic_hash": ""
+  },
+  "backend-java/src/test/java/bd/rightly/model/service/SosServiceTest.java": {
+    "mtime": 1797401252.1455982,
+    "ast_hash": "da2676cb4ad7d76e20a99f721298a867",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RequireVerified.tsx": {
+    "mtime": 1797401282.3030415,
+    "ast_hash": "64a903d17ef0911be18d6954dca4a5d0",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/communityService.ts": {
+    "mtime": 1797401282.3020482,
+    "ast_hash": "20644e86a09a8a44ee4383b4997b35b9",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/evidenceService.ts": {
+    "mtime": 1797401282.3030417,
+    "ast_hash": "bbb63f353ce9e978b31d83f3026dff80",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/safetyService.ts": {
+    "mtime": 1797401282.3160443,
+    "ast_hash": "3b6f37cfa194317765282db49dd5c400",
+    "semantic_hash": ""
+  },
+  "frontend/src/utils/evidenceCrypto.ts": {
+    "mtime": 1797401282.2969494,
+    "ast_hash": "c66d23f80e78fd0a2b413e77b6ac8f6b",
+    "semantic_hash": ""
+  },
+  "frontend/src/views/CommunityView.tsx": {
+    "mtime": 1797401374.540215,
+    "ast_hash": "a51135298f230a02f84d65eb03abe994",
+    "semantic_hash": ""
+  },
+  "frontend/src/views/EvidenceVaultView.tsx": {
+    "mtime": 1797401363.9471624,
+    "ast_hash": "d6f80922fc8d44146a73c52aebb5653e",
+    "semantic_hash": ""
+  },
+  "frontend/src/views/SosView.tsx": {
+    "mtime": 1797401357.5455143,
+    "ast_hash": "a263ea77b834f7697a7e1f89de2804fe",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20261215_043321_hikaricp_jdbc_timeout_on_otp_verify.md": {
+    "mtime": 1797309201.993043,
+    "ast_hash": "696f9b1168363d14117c555fca7dd299",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/config.py": {
+    "mtime": 1797402849.9968095,
+    "ast_hash": "31160641d45e7f99fbb58769bbac07f9",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/middleware/auth.py": {
+    "mtime": 1797402855.7915478,
+    "ast_hash": "2545bd8bea702d76848b6c7e231e2526",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/models/schemas.py": {
+    "mtime": 1797402851.7768078,
+    "ast_hash": "12c4027a881b307a95e6c757e4a3bf1c",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/routes/chat.py": {
+    "mtime": 1797402898.3277056,
+    "ast_hash": "439be1bb83dd7123c314771cc2847a00",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/routes/health.py": {
+    "mtime": 1797402895.9287686,
+    "ast_hash": "366932dc61efab2a462b8c2466f09026",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/conversation_store.py": {
+    "mtime": 1797402886.539246,
+    "ast_hash": "5617d6c085c6ac68525c159c04d75e1b",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/distress.py": {
+    "mtime": 1797402859.0450008,
+    "ast_hash": "cfabc2c8a5135345e021be15410b3e74",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/embeddings.py": {
+    "mtime": 1797402859.0450006,
+    "ast_hash": "0c319a227069fecf99e7d95313d6cb2a",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/graph.py": {
+    "mtime": 1797402886.5392578,
+    "ast_hash": "5997c84a32fafe0cf27f5a3ead7c86ee",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/matching.py": {
+    "mtime": 1797402872.955243,
+    "ast_hash": "3dc208e7da00efae5a200af225b9b7e3",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/services/retrieval.py": {
+    "mtime": 1797402869.5735927,
+    "ast_hash": "f12530f2ee0e800889b7e8064981f0f6",
+    "semantic_hash": ""
+  },
+  "backend-ai/app/utils/db.py": {
+    "mtime": 1797402866.422998,
+    "ast_hash": "f6bc3b44290a0cac5d7743ca300b03e5",
+    "semantic_hash": ""
+  },
+  "backend-ai/corpus/laws.json": {
+    "mtime": 1797402907.7406192,
+    "ast_hash": "3f822787a2dd4bc38d8ab5711d490b8a",
+    "semantic_hash": ""
+  },
+  "backend-ai/ingest/seed_laws.py": {
+    "mtime": 1797402916.3790572,
+    "ast_hash": "5beac034b4beeae22a37cc06e77cc672",
+    "semantic_hash": ""
+  },
+  "backend-ai/tests/test_ai.py": {
+    "mtime": 1797402916.379064,
+    "ast_hash": "32795379b1cf9c125f7de038ce34fc39",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/LegalAssistantController.java": {
+    "mtime": 1797402677.757625,
+    "ast_hash": "05c935a727d898c8ba13b848cb165835",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/AiConversationDetailResponse.java": {
+    "mtime": 1797402658.3523567,
+    "ast_hash": "6c65b503104ee38e259118e825879b2a",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/AiConversationResponse.java": {
+    "mtime": 1797402658.3130093,
+    "ast_hash": "1ef56ae9556feda02799f12e7c6f39cb",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/controller/dto/AiMessageResponse.java": {
+    "mtime": 1797402657.2884016,
+    "ast_hash": "3f765d08cd531b04f559d9c95fba19ad",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/AiConversation.java": {
+    "mtime": 1797402650.8807585,
+    "ast_hash": "98e15dffea60d9a73b7ced0ea1de80af",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/AiMessage.java": {
+    "mtime": 1797402650.8807454,
+    "ast_hash": "81e1e93ded3a1f5c31944d964759ed0d",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/AiSenderType.java": {
+    "mtime": 1797402643.320553,
+    "ast_hash": "03b2f3b926ac996a7893dfc25911ec7a",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/entity/LegalDocument.java": {
+    "mtime": 1797402646.273889,
+    "ast_hash": "f35561983a0a8fe61588bb7c3cd9a439",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/AiConversationRepository.java": {
+    "mtime": 1797402655.977345,
+    "ast_hash": "afa5d3a4923fc26ce8f61404273e4c21",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/AiMessageRepository.java": {
+    "mtime": 1797402656.5551028,
+    "ast_hash": "8af1795f57005338a5facfaf7db795a1",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/repository/LegalDocumentRepository.java": {
+    "mtime": 1797402655.6887746,
+    "ast_hash": "84e3e633462fbe83b118670be9c67e40",
+    "semantic_hash": ""
+  },
+  "backend-java/src/main/java/bd/rightly/model/service/LegalAssistantService.java": {
+    "mtime": 1797402670.0342062,
+    "ast_hash": "485a8aefc124afb19af05b8c93305fe3",
+    "semantic_hash": ""
+  },
+  "backend-java/src/test/java/bd/rightly/model/service/LegalAssistantServiceTest.java": {
+    "mtime": 1797402677.574499,
+    "ast_hash": "8bd05d74a4e4bdc2f8752c442824a2ab",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/assistantService.ts": {
+    "mtime": 1797402992.3015103,
+    "ast_hash": "344cc0fcf5b4648437691cb456c7f00f",
+    "semantic_hash": ""
+  },
+  "frontend/src/views/AssistantView.tsx": {
+    "mtime": 1797402993.1195574,
+    "ast_hash": "9274bd461c25aa6ad3b960ab2b058fa0",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20261216_060944_complete_sprint_3_community_sos_evidence_vault.md": {
+    "mtime": 1797401384.247547,
+    "ast_hash": "f1d18c26de341bb08f060cb6ff2ca034",
     "semantic_hash": ""
   }
 }

@@ -8,6 +8,14 @@ spring:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/rightly}
     username: ${POSTGRES_USER:rightly}
     password: ${POSTGRES_PASSWORD:rightly}
+    hikari:
+      # Neon/serverless Postgres closes idle connections; recycle before the server does.
+      maximum-pool-size: 10
+      connection-timeout: 20000
+      max-lifetime: 240000
+      keepalive-time: 30000
+      idle-timeout: 120000
+      validation-timeout: 5000
   jpa:
     open-in-view: false
     hibernate:
