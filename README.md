@@ -1,6 +1,6 @@
 # Rightly Platform
 
-Legal advocacy and mental-health support platform for Bangladesh (CSE370 MVP). **Spring Boot** (API), **React/Vite** (UI), **FastAPI** (AI — Sprint 4).
+Legal advocacy and mental-health support platform for Bangladesh (CSE470 MVP). **Spring Boot** (API), **React/Vite** (UI), **FastAPI** (AI — Sprint 4).
 
 **Repository:** https://github.com/hri-ddo/Rightly
 

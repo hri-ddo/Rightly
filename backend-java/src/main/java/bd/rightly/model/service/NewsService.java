@@ -28,9 +28,9 @@ public class NewsService {
     private static final Logger log = LoggerFactory.getLogger(NewsService.class);
     private static final Duration CACHE_TTL = Duration.ofMinutes(15);
     private static final int LIMIT = 12;
-    private static final Set<String> PLACES = Set.of("bd", "in", "pk", "us", "gb", "au", "ca");
+    private static final String BANGLADESH_COUNTRY = "bd";
     private static final Set<String> TOPICS = Set.of(
-            "politics", "world", "business", "technology", "health", "science", "sports", "entertainment");
+            "politics", "business", "technology", "health", "science", "sports", "entertainment");
 
     private final RightlyNewsProperties properties;
     private final ObjectMapper objectMapper;
@@ -46,8 +46,8 @@ public class NewsService {
         this.restClient = RestClient.builder().requestFactory(factory).build();
     }
 
-    public List<NewsArticleResponse> latest(String place, String topic) {
-        String country = normalize(place, PLACES);
+    public List<NewsArticleResponse> latest(String topic) {
+        String country = BANGLADESH_COUNTRY;
         String category = normalize(topic, TOPICS);
         String key = country + "|" + category;
         Cache current = caches.get(key);
@@ -149,7 +149,7 @@ public class NewsService {
         }
     }
 
-    private static boolean matches(JsonNode item, String country, String category) {
+    static boolean matches(JsonNode item, String country, String category) {
         if (!"all".equals(category) && !hasCategory(item, category)) {
             return false;
         }

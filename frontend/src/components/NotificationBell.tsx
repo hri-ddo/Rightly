@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Bell } from 'lucide-react'
 import { notificationService } from '../services/notificationService'
 import type { NotificationResponse } from '../types/api'
 
@@ -27,7 +28,7 @@ export function NotificationBell() {
       setItems(inbox.items)
       setUnreadCount(inbox.unreadCount)
     } catch {
-      // The badge stays as it was if the request fails.
+      // Badge stays as-is if the request fails.
     }
   }, [])
 
@@ -65,50 +66,55 @@ export function NotificationBell() {
     setItems((current) => current.map((item) => ({ ...item, unread: false })))
   }
 
-  const badge = unreadCount > 9 ? '9+' : String(unreadCount)
-
   return (
     <div className="relative" ref={rootRef}>
       <button
         type="button"
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-inverse-on-surface hover:bg-inverse-on-surface/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+        className="relative flex h-9 w-9 items-center justify-center rounded-default border border-hairline bg-surface-container-lowest text-ink transition-colors hover:border-ink"
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((current) => !current)}
       >
-        <BellIcon />
+        <Bell className="h-4 w-4" aria-hidden />
         {unreadCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-crimson px-1 text-[10px] font-semibold leading-none text-white">
-            {badge}
-          </span>
+          <span
+            className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-accent-violet ring-2 ring-surface-container-lowest"
+            aria-hidden
+          />
         ) : null}
       </button>
       {open ? (
         <div
           id={menuId}
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-outline-variant bg-surface text-on-surface shadow-lg sm:w-96"
+          className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-default border border-hairline bg-surface-container-lowest text-ink shadow-[var(--shadow-popover)] sm:w-96"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-outline-variant px-3 py-2.5">
-            <p className="font-display text-base text-ink">Notifications</p>
+          <div className="flex items-center justify-between gap-3 border-b border-hairline px-3.5 py-2.5">
+            <p className="font-display text-sm font-semibold text-ink">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" className="text-xs text-on-surface-variant underline" onClick={() => void markAll()}>
-                Mark all as read
+              <button
+                type="button"
+                className="text-xs font-medium text-accent-violet-deep hover:underline"
+                onClick={() => void markAll()}
+              >
+                Mark all read
               </button>
             ) : null}
           </div>
           {items.length === 0 ? (
-            <p className="px-3 py-8 text-center text-sm text-on-surface-variant">You're all caught up.</p>
+            <p className="px-4 py-8 text-center text-sm text-on-surface-variant">You’re all caught up.</p>
           ) : (
-            <ul className="max-h-96 overflow-y-auto">
+            <ul className="max-h-96 divide-y divide-hairline overflow-y-auto">
               {items.map((item) => (
                 <li key={item.id}>
                   <Link
                     to={item.href}
                     role="menuitem"
-                    className={`block px-3 py-2.5 hover:bg-surface-container ${item.unread ? 'bg-primary-container/10' : ''}`}
+                    className={`block px-3.5 py-3 transition-colors hover:bg-panel-soft ${
+                      item.unread ? 'bg-accent-violet-soft/60' : ''
+                    }`}
                     onClick={() => {
                       setOpen(false)
                       if (!item.unread) return
@@ -120,10 +126,14 @@ export function NotificationBell() {
                     }}
                   >
                     <span className="flex items-start justify-between gap-3">
-                      <span className="font-semibold text-ink">{item.title}</span>
-                      <span className="shrink-0 text-xs text-on-surface-variant">{relativeTime(item.createdAt)}</span>
+                      <span className="text-sm font-medium text-ink">{item.title}</span>
+                      <span className="shrink-0 text-xs text-outline">{relativeTime(item.createdAt)}</span>
                     </span>
-                    {item.body ? <span className="mt-0.5 block text-sm text-on-surface-variant">{item.body}</span> : null}
+                    {item.body ? (
+                      <span className="mt-0.5 block text-xs leading-relaxed text-on-surface-variant">
+                        {item.body}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               ))}
@@ -132,19 +142,5 @@ export function NotificationBell() {
         </div>
       ) : null}
     </div>
-  )
-}
-
-function BellIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   )
 }

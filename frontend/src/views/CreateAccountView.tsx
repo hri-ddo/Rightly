@@ -63,7 +63,7 @@ export function CreateAccountView() {
         </div>
       ) : null}
 
-      <form className="archive-panel mt-8 space-y-5 p-6" onSubmit={(e) => void onSubmit(e)}>
+      <form className="panel-flat mt-8 space-y-5 p-6" onSubmit={(e) => void onSubmit(e)}>
         <div>
           <Label htmlFor="role">Role</Label>
           <Select id="role" value={role} onChange={(e) => setRole(e.target.value as Role)}>
