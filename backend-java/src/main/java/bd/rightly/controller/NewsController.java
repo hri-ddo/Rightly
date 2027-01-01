@@ -19,8 +19,7 @@ public class NewsController {
     }
 
     @GetMapping
-    public List<NewsArticleResponse> latest(
-            @RequestParam(required = false) String place, @RequestParam(required = false) String topic) {
-        return newsService.latest(place, topic);
+    public List<NewsArticleResponse> latest(@RequestParam(required = false) String topic) {
+        return newsService.latest(topic);
     }
 }

@@ -29,21 +29,9 @@ function sourceMark(source: string | null) {
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
 }
 
-const PLACES = [
-  { id: 'all', label: 'Everywhere' },
-  { id: 'bd', label: 'Bangladesh' },
-  { id: 'in', label: 'India' },
-  { id: 'pk', label: 'Pakistan' },
-  { id: 'us', label: 'United States' },
-  { id: 'gb', label: 'United Kingdom' },
-  { id: 'au', label: 'Australia' },
-  { id: 'ca', label: 'Canada' },
-] as const
-
 const TOPICS = [
   { id: 'all', label: 'All' },
   { id: 'politics', label: 'Politics' },
-  { id: 'world', label: 'World' },
   { id: 'business', label: 'Business' },
   { id: 'technology', label: 'Technology' },
   { id: 'health', label: 'Health' },
@@ -53,10 +41,9 @@ const TOPICS = [
 ] as const
 
 export function NewsScroll() {
-  const [place, setPlace] = useState('all')
   const [topic, setTopic] = useState('all')
-  const fetchNews = useCallback(() => newsService.latest(place, topic), [place, topic])
-  const { data, loading, error, retry } = useAsyncResource(fetchNews, [place, topic])
+  const fetchNews = useCallback(() => newsService.latest(topic), [topic])
+  const { data, loading, error, retry } = useAsyncResource(fetchNews, [topic])
   const articles = data ?? []
 
   return (
@@ -66,24 +53,12 @@ export function NewsScroll() {
           What the papers are saying
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
-          Recent reports in English, from around the world. Each story opens on the publisher’s site.
+          Recent English-language reporting on Bangladesh. Each story opens on Google News.
         </p>
         <div className="mt-4 flex flex-col gap-3">
-          <label className="flex items-center gap-3 text-sm text-ink" htmlFor="news-place">
-            <span className="shrink-0">Place</span>
-            <select
-              id="news-place"
-              value={place}
-              onChange={(event) => setPlace(event.target.value)}
-              className="min-w-0 flex-1 rounded-default border border-outline-variant bg-surface px-3 py-2 text-sm text-ink"
-            >
-              {PLACES.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <p className="text-sm text-on-surface-variant">
+            Place: <span className="font-semibold text-ink">Bangladesh</span>
+          </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Topic">
             {TOPICS.map((option) => {
               const active = topic === option.id

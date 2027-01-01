@@ -73,16 +73,15 @@ export function DirectoryView() {
   }
 
   return (
-    <div className="w-full pb-16">
-      <header className="mx-auto max-w-7xl px-4 pt-10 lg:px-12">
-        <h1 className="font-display text-3xl text-ink lg:text-4xl">Find the right professional</h1>
-        <p className="mt-3 max-w-2xl text-sm text-on-surface-variant">
-          Every listing is fetched from PostgreSQL. Narrow advocates and clinicians by district, specialty, fee, and
-          language.
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 lg:px-8">
+      <header className="pt-8">
+        <h1 className="font-display text-3xl font-medium text-ink lg:text-4xl">Find support</h1>
+        <p className="mt-2 max-w-xl text-sm text-on-surface-variant">
+          Filter verified lawyers and psychiatrists by district, specialty, fee, and language.
         </p>
       </header>
 
-      <div className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center gap-2 px-4 lg:px-12" role="tablist" aria-label="Professional type">
+      <div className="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Professional type">
         <RoleTab active={!role} onClick={() => setRoleTab('')} label="All" count={summary.data?.totalProfessionals} loading={summary.loading} />
         <RoleTab
           active={role === 'LAWYER'}
@@ -108,10 +107,10 @@ export function DirectoryView() {
         ) : null}
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-7xl gap-8 px-4 lg:grid-cols-12 lg:gap-10 lg:px-12">
+      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-8">
         <aside className="lg:col-span-4">
-          <form className="archive-panel space-y-4 p-5" onSubmit={onFilter}>
-            <h2 className="font-display text-lg text-ink">Filters</h2>
+          <form className="panel-flat space-y-4 p-5" onSubmit={onFilter}>
+            <h2 className="font-display text-lg font-medium text-ink">Filters</h2>
             <Field>
               <Label htmlFor="role">Role</Label>
               <Select id="role" name="role" defaultValue={role ?? ''}>
@@ -143,8 +142,8 @@ export function DirectoryView() {
         </aside>
 
         <section className="lg:col-span-8">
-          <div className="archive-panel min-h-[12rem] px-6 py-5">
-            <h2 className="font-display text-lg text-ink">Results registry</h2>
+          <div className="min-h-[12rem] rounded-default border border-hairline bg-surface-container-lowest px-6 py-5">
+            <h2 className="font-display text-lg font-medium text-ink">Results</h2>
 
             {directory.loading ? (
               <div className="mt-6">

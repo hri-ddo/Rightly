@@ -13,8 +13,8 @@ export function Alert({
 }) {
   const styles =
     variant === 'error'
-      ? 'border-error/30 bg-error-container text-on-surface'
-      : 'border-outline-variant bg-surface-container-low text-on-surface'
+      ? 'border-error/30 bg-error-container/70 text-ink'
+      : 'border-hairline bg-panel-soft text-ink'
 
   return (
     <div className={`rounded-default border px-4 py-3 ${styles}`} role="alert">
