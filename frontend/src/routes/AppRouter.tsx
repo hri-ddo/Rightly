@@ -1,9 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { SafetyLayout } from '../layouts/SafetyLayout'
 import { CreateAccountView } from '../views/CreateAccountView'
 import { CallView } from '../views/CallView'
 import { ChatView } from '../views/ChatView'
-import { DashboardView } from '../views/DashboardView'
 import { DirectoryView } from '../views/DirectoryView'
 import { EmergencyView } from '../views/EmergencyView'
 import { HomeView } from '../views/HomeView'
@@ -26,7 +25,7 @@ export function AppRouter() {
           <Route path="otp" element={<OtpVerificationView />} />
           <Route path="verify" element={<VerifyView />} />
           <Route path="directory" element={<DirectoryView />} />
-          <Route path="dashboard" element={<DashboardView />} />
+          <Route path="dashboard" element={<Navigate to="/" replace />} />
           <Route path="profile/edit" element={<ProfileEditView />} />
           <Route path="emergency" element={<EmergencyView />} />
           <Route path="assistant" element={<AssistantView />} />

@@ -1,26 +1,44 @@
+import { BadgeCheck, Clock, ShieldAlert, ShieldOff } from 'lucide-react'
 import type { VerificationStatus } from '../types/api'
 
-const labels: Record<VerificationStatus, string> = {
-  UNVERIFIED: 'Not verified',
-  PENDING: 'Verification pending',
-  VERIFIED: 'NID verified',
-  REJECTED: 'Verification rejected',
-}
-
-const styles: Record<VerificationStatus, string> = {
-  UNVERIFIED: 'border-outline-variant bg-surface-container text-on-surface-variant',
-  PENDING: 'border-primary-fixed-dim bg-primary-fixed/30 text-on-primary-fixed-variant',
-  VERIFIED: 'border-success/30 bg-white text-success',
-  REJECTED: 'border-error/40 bg-error-container/50 text-error',
+const config: Record<
+  VerificationStatus,
+  { label: string; dot: string; text: string; icon: typeof BadgeCheck }
+> = {
+  UNVERIFIED: {
+    label: 'Not verified',
+    dot: 'bg-outline',
+    text: 'text-on-surface-variant',
+    icon: ShieldOff,
+  },
+  PENDING: {
+    label: 'In review',
+    dot: 'bg-accent-yellow',
+    text: 'text-ink',
+    icon: Clock,
+  },
+  VERIFIED: {
+    label: 'NID verified',
+    dot: 'bg-success',
+    text: 'text-success',
+    icon: BadgeCheck,
+  },
+  REJECTED: {
+    label: 'Rejected',
+    dot: 'bg-error',
+    text: 'text-error',
+    icon: ShieldAlert,
+  },
 }
 
 export function VerificationBadge({ status }: { status: VerificationStatus }) {
+  const { label, text, icon: Icon } = config[status]
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${styles[status]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-container-lowest px-2.5 py-1 text-xs font-medium ${text}`}
     >
-      <span className="material-symbols-outlined text-sm">verified</span>
-      {labels[status]}
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      {label}
     </span>
   )
 }
