@@ -18,6 +18,7 @@ type DockItem = {
   href?: string
   external?: boolean
   angle: number
+  radius?: number
   circleClass: string
   /** How the label attaches to its circle, keeping a uniform 12px gap. */
   anchor: 'top' | 'left' | 'corner'
@@ -43,6 +44,7 @@ const ITEMS: DockItem[] = [
     kind: 'link',
     href: 'tel:109',
     angle: 150,
+    radius: 116,
     circleClass: 'bg-accent-yellow text-ink hover:bg-accent-yellow-hover',
     anchor: 'corner',
     content: <span className="text-[13px] font-semibold tabular-nums">109</span>,
@@ -124,8 +126,9 @@ export function CrisisBar() {
           const rad = (item.angle * Math.PI) / 180
           const dirX = Math.cos(rad)
           const dirY = -Math.sin(rad)
-          const dx = Math.round(dirX * RADIUS)
-          const dy = Math.round(dirY * RADIUS)
+          const radius = item.radius ?? RADIUS
+          const dx = Math.round(dirX * radius)
+          const dy = Math.round(dirY * radius)
 
           // For diagonal items, pin the label's nearest corner exactly 12px from
           // the circle edge along the radial ray (actual label width is irrelevant).

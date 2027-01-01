@@ -21,8 +21,12 @@ export function SiteHeader() {
   return (
     <header className="w-full border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 lg:px-8">
-        <NavLink to="/" className="font-display text-2xl font-bold tracking-tight text-ink">
-          Rightly
+        <NavLink to="/" className="flex h-14 w-44 shrink-0 items-center" aria-label="Rightly home">
+          <img
+            src="/rightly-brand.webp"
+            alt="Rightly — legal and mental health support"
+            className="h-full w-full object-cover object-[center_40%]"
+          />
         </NavLink>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">

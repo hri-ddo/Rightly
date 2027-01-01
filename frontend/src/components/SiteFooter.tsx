@@ -6,8 +6,12 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-10 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <Link to="/" className="font-display text-xl font-bold tracking-tight text-ink">
-              Rightly
+            <Link to="/" className="block h-12 w-36" aria-label="Rightly home">
+              <img
+                src="/rightly-brand.webp"
+                alt="Rightly — legal and mental health support"
+                className="h-full w-full object-cover object-[center_40%]"
+              />
             </Link>
             <p className="mt-2 text-sm text-on-surface-variant">
               Legal advocacy and mental-health support in Bangladesh.
